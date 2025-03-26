@@ -1,4 +1,3 @@
-# DigiPi
 
 ## Getting Started
 
