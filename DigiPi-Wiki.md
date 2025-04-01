@@ -3,7 +3,7 @@
 
 [https://digipi.org](https://digipi.org)
 
-# Initialization
+# Configuration
 
 # Usage
 
