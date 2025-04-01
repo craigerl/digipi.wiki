@@ -1,31 +1,64 @@
 
-## Getting Started
+# Getting Started
 
 [https://digipi.org](https://digipi.org)
 
-## Initialization
+# Initialization
 
-## Usage
+# Usage
 
-## Fun facts and hacks
+# Fun facts and hacks
 
-## Radio and Interface Settings
+## Initialization Checklist Template
+
+Create your own to speed up upgrades and re-installations!
+
+```
+============================
+DigiPi Initialization Screen
+============================
+
+* When it boots the first time, PtP WiFi network is DigiPi/abcdefghij
+* Browse to 10.0.0.5.  Note that digipi.local may also work, but the raw IP address is reliable.
+* Go to the WiFi Setup screen and connect it to home network to make the next steps easier
+* Be careful installing big additional packages without first expanding the file system using the instructions at https://github.com/KD9YQK/digipi_plus/blob/main/extend_filesystem.md
+
+Callsign: {yours}
+Winlink Password: {yours}
+APRS Password: {yours}
+Grid Square: {yours}
+Lattitude: {yours}
+Longitude: {yours}
+GPS Device: ttyACM1
+AX.25 Node Pass: abc123
+Screen Type: ILI9486 320x480
+Enable FLRig: {unchecked}
+Large Display: {checked}
+Radio Interface: DigiRig Mobile
+
+* Local login is pi/raspberry - change this after rebooting and updating the OS
+* "sudo remount" to make the file system writable
+* If using the ILI9468 display, flip the screen by opening a shell, issuing "sudo remount" and editing digibanner.py and direwatch.py. Change LOWER_RIGHT to UPPER_LEFT
+* Adjust Audio levels for your Radio and Interface
+```
+
+# Radio and Interface Settings
 
 The following combinations and settings have been reported as successful by DigiPi users which may be helpful as starting points.
 
-### Yaesu FTM-3100R and DigiRig Mobile
+## Yaesu FTM-3100R and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
 * **Radio**: Turn the FTM-3100R speaker volume to 3 o'clock / 75%
 * **Alsamixer**: Hit F5, set speaker to -4db, mic to -20db, capture to -9db, 00 AGC, then "Save Configuration" on the main screen or "sudo alsactrl store"
 
-### Tidradio H3 and AIOC
+## Tidradio H3 and AIOC
 * Scott/KE8SAU suggests the following...
 * **Radio**: Turn H3's speaker volume just a little under full
 * **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
 * Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
 
-## Contributions
+# Contributions
 
 You guys are much better at documentation than I (KM6LYW) am, so please feel free to contribute early and often!
 
