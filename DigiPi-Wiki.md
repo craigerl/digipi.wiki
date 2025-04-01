@@ -12,11 +12,14 @@ The OS image is small so large expensive cards are not needed.  DigiPi is design
 You can use the Raspberry Pi Imager or Balena Etcher for this.
 
 You can find the Raspberry Pi Imager here:
-[https://www.raspberrypi.com/software/]
+
+[https://www.raspberrypi.com/software/](https://www.raspberrypi.com/software/)
 
 And Balena Etcher here:
 
-[https://etcher-docs.balena.io/?&]
+[https://etcher-docs.balena.io/?&](https://etcher-docs.balena.io/?&)
+
+
 # Usage
 
 # Fun facts and hacks
