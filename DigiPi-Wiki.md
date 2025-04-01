@@ -22,6 +22,7 @@ The following combinations and settings have been reported as successful by Digi
 * Scott/KE8SAU suggests the following...
 * **Radio**: Turn H3's speaker volume just a little under full
 * **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
+* Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
 
 ## Contributions
