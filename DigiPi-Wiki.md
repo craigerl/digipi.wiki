@@ -21,6 +21,10 @@ And Balena Etcher here:
 
 
 # Usage
+How to extract the ADIF logs from DigiPi using the scp command from a terminal
+
+ scp pi@10.XX.XX.XX:~/.local/share/WSJT-X/wsjtx_log.adi “C:\Users\NAME\Desktop
+
 
 # Fun facts and hacks
 
