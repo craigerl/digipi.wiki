@@ -7,7 +7,7 @@
 
 Once you have the DigiPi Operating System image file downloaded you need to create a bootable microSD card for your Raspberry Pi.  
 
-The OS image is small so large expensive cards are not needed.  DigiPi is designed to reduce the writes to the microSD card to extend the life of the card
+The OS image is small so large expensive cards are not needed. 16GB cards are inexpensive. DigiPi is designed to reduce the writes to the microSD card to extend the life of the card
 
 You can use the Raspberry Pi Imager or Balena Etcher for this.
 
