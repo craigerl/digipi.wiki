@@ -86,6 +86,10 @@ The following combinations and settings have been reported as successful by Digi
 * Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
 
+## Xiego G90 and DigiRig Mobile
+* Bob/KD9YQK suggests the following...
+* **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
+
 ## Unsuitable Radios
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
 
