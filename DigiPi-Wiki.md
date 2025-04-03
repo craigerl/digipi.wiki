@@ -79,6 +79,10 @@ The following combinations and settings have been reported as successful by Digi
 * **Radio**: Turn the FTM-3100R speaker volume to 3 o'clock / 75%
 * **Alsamixer**: Hit F5, set speaker to -4db, mic to -20db, capture to -9db, 00 AGC, then "Save Configuration" on the main screen or "sudo alsactrl store"
 
+## Yaesu FTM-400DR and DigiRig Mobile
+* Craig_AZ says that the "Digirig Mobile Cable for Yaesu MiniDin10 9600-baud Data and CAT" from Amazon works but audio levels are a bit high by default (perhaps adjust Alsamixer inputs?)
+* LeeMcC/KI5YPR also suggests that the Digirig cable for an older Yaesu FT2600M attaches to the 9600 pin on the radio. This attaches to the discriminator, not the audio. The output was higher than Direwolf wants, like 200, so he cut the trace in the Digirig to reduce gain by 20db, and now it reports around 25 for most APRS stations.  See DigiRig's online documentation for additional info
+
 ## Tidradio H3 and AIOC
 * Scott/KE8SAU suggests the following...
 * **Radio**: Turn H3's speaker volume just a little under full
@@ -89,6 +93,12 @@ The following combinations and settings have been reported as successful by Digi
 ## Xiego G90 and DigiRig Mobile
 * Bob/KD9YQK suggests the following...
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
+
+## Yaesu FT-857D and DigiRig Mobile
+* Scott/KE8SAU suggests the following...
+* **Radio**: The 857 is capable of CAT control, so be sure to set the radio up for digital modes.  WC0O has a good video on this at https://www.youtube.com/watch?v=zVUVYwo0Eh0
+* **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud must match the radio (I set all mine to 9600). Select 1 stop bit, no parity and uncheck flow control and power up line boxes.  On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
+* **Direwolf**: Use this to override PTT control: `PTT RIG 1022 {your serial port}`
 
 ## Unsuitable Radios
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
