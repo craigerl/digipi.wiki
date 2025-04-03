@@ -83,13 +83,6 @@ The following combinations and settings have been reported as successful by Digi
 * Craig_AZ says that the "Digirig Mobile Cable for Yaesu MiniDin10 9600-baud Data and CAT" from Amazon works but audio levels are a bit high by default (perhaps adjust Alsamixer inputs?)
 * LeeMcC/KI5YPR also suggests that the Digirig cable for an older Yaesu FT2600M attaches to the 9600 pin on the radio. This attaches to the discriminator, not the audio. The output was higher than Direwolf wants, like 200, so he cut the trace in the Digirig to reduce gain by 20db, and now it reports around 25 for most APRS stations.  See DigiRig's online documentation for additional info
 
-## Tidradio H3 and AIOC
-* Scott/KE8SAU suggests the following...
-* **Radio**: Turn H3's speaker volume just a little under full
-* **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
-* Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
-* Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
-
 ## Xiego G90 and DigiRig Mobile
 * Bob/KD9YQK suggests the following...
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
@@ -105,6 +98,20 @@ The following combinations and settings have been reported as successful by Digi
 * **Radio**: The 817 is capable of CAT control, so be sure to set the radio up for digital modes.  KM1NDY describes how at https://km1ndy.com/yaesu-818-digital-modes-wsjt-x-digirig-setup/
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select FT-817 or 818 and your serial card. Baud must match the radio (38400 if you follow KM1NDY's guide). Select Default stop bit, Default handshake.  On the PTT Tab, Select RTS, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
 * **Direwolf**: Use this to override PTT control in your direwolf.*.conf files: `PTT RIG 1020 {your serial port}`
+
+## General HT aka Handy-Talkie Tips
+* HT operation with DigiPi isn't optimal, but can be made to work with adjusted expectations
+* Strongly consider an AIOC (All In One Cable) and a separate antenna, because rubber ducks can freeze up the AIOC through its vertical USB cable.  DigiRig interfaces also work - they cost a little more but can be reused for other radios with the appropriate cables
+* VOX is strongly discouraged due to slow triggering of PTT.  A Baofeng/BTECH APRS-K1 Audio Cable may work, barely, but they use a VOX circuit to trigger PTT instead of exposing a serial port for true PTT via RTS/DTS. KE8SAU thinks it's not worth the hassle now that AIOC boards cost about the same
+* UV5R style radios are touch-and-go.  Some work and some don't due to poor receiver audio quality.  You're better off working with a beefier Yaesu, Icom, Kenwood, AnyTone, Tidradio, etc.  Just recognize that cheaper HTs will always have lesser receiver quality than the primo stuff, and that can really affect your digital receive performance
+* You'll want to disable squelch, turn off roger beeps and tweak settings to remove the squelch tail
+
+## Tidradio H3 and AIOC
+* Scott/KE8SAU suggests the following...
+* **Radio**: Turn H3's speaker volume just a little under full
+* **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
+* Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
+* Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
 
 ## Unsuitable Radios
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
