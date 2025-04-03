@@ -97,8 +97,14 @@ The following combinations and settings have been reported as successful by Digi
 ## Yaesu FT-857D and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
 * **Radio**: The 857 is capable of CAT control, so be sure to set the radio up for digital modes.  WC0O has a good video on this at https://www.youtube.com/watch?v=zVUVYwo0Eh0
-* **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud must match the radio (I set all mine to 9600). Select 1 stop bit, no parity and uncheck flow control and power up line boxes.  On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
-* **Direwolf**: Use this to override PTT control: `PTT RIG 1022 {your serial port}`
+* **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select FT-857D and your serial card. Baud must match the radio (I set all mine to 9600). Select 1 stop bit, no parity and uncheck flow control and power up line boxes.  On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
+* **Direwolf**: Use this to override PTT control in your direwolf.*.conf files: `PTT RIG 1022 {your serial port}`
+
+## Yaesu FT-817/818 and DigiRig Mobile
+* K9BDH suggests the following...
+* **Radio**: The 817 is capable of CAT control, so be sure to set the radio up for digital modes.  KM1NDY describes how at https://km1ndy.com/yaesu-818-digital-modes-wsjt-x-digirig-setup/
+* **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select FT-817 or 818 and your serial card. Baud must match the radio (38400 if you follow KM1NDY's guide). Select Default stop bit, Default handshake.  On the PTT Tab, Select RTS, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
+* **Direwolf**: Use this to override PTT control in your direwolf.*.conf files: `PTT RIG 1020 {your serial port}`
 
 ## Unsuitable Radios
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
