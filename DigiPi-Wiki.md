@@ -37,6 +37,10 @@ Rebooting the Pi will return the file system to read-only.  The `sudo remount` c
 
 # Fun facts and hacks
 
+## Interesting Interface Notes
+
+* **DigiRig Mobile vs. Lite**: The 'lite' version is pretty much a modified CM108 sound card with PTT.  The 'mobile' version is suspected to be similar, but with additional CAT control capabilities.  If your radio supports CAT control, get the Mobile one.  It not, then the Lite edition should do.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
+
 ## Initialization Checklist Template
 
 Create your own to speed up upgrades and re-installations!
@@ -92,12 +96,14 @@ The following combinations and settings have been reported as successful by Digi
 * **Radio**: The 857 is capable of CAT control, so be sure to set the radio up for digital modes.  WC0O has a good video on this at https://www.youtube.com/watch?v=zVUVYwo0Eh0
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select FT-857D and your serial card. Baud must match the radio (I set all mine to 9600). Select 1 stop bit, no parity and uncheck flow control and power up line boxes.  On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
 * **Direwolf**: Use this to override PTT control in your direwolf.*.conf files: `PTT RIG 1022 {your serial port}`
+* Minitechnicus shares that the FT-857/FT-817 also works like a charm with DRA HAT. You need a cable (mini DIN 6) and everything works out of the box. Initialize will add the HAT automatically where you need. Bonus: the same cable and DRA HAT will work w/o any configuration change with Kenwood TM-V71/ICOM 208H/Alinco 135.
 
 ## Yaesu FT-817/818 and DigiRig Mobile
 * K9BDH suggests the following...
 * **Radio**: The 817 is capable of CAT control, so be sure to set the radio up for digital modes.  KM1NDY describes how at https://km1ndy.com/yaesu-818-digital-modes-wsjt-x-digirig-setup/
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select FT-817 or 818 and your serial card. Baud must match the radio (38400 if you follow KM1NDY's guide). Select Default stop bit, Default handshake.  On the PTT Tab, Select RTS, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
 * **Direwolf**: Use this to override PTT control in your direwolf.*.conf files: `PTT RIG 1020 {your serial port}`
+* Minitechnicus shares that the FT-857/FT-817 also works like a charm with DRA HAT. You need a cable (mini DIN 6) and everything works out of the box. Initialize will add the HAT automatically where you need. Bonus: the same cable and DRA HAT will work w/o any configuration change with Kenwood TM-V71/ICOM 208H/Alinco 135.
 
 ## General HT aka Handy-Talkie Tips
 * HT operation with DigiPi isn't optimal, but can be made to work with adjusted expectations
