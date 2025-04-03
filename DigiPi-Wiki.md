@@ -72,7 +72,7 @@ Radio Interface: DigiRig Mobile
 
 # Radio and Interface Settings
 
-The following combinations and settings have been reported as successful by DigiPi users which may be helpful as starting points.
+The following combinations and settings have been reported as successful by DigiPi users wishing for good starting points.
 
 ## Yaesu FTM-3100R and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
@@ -85,6 +85,9 @@ The following combinations and settings have been reported as successful by Digi
 * **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
 * Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
+
+## Unsuitable Radios
+* **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
 
 # Contributing
 
