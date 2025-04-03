@@ -3,6 +3,8 @@
 
 [https://digipi.org](https://digipi.org)
 
+For reference, here is the main user doc for Direwolf: https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf
+
 # Configuration
 
 Once you have the DigiPi Operating System image file downloaded you need to create a bootable microSD card for your Raspberry Pi.  
@@ -31,7 +33,7 @@ If you need to edit something on the file system, you must use the following com
 
 `sudo remount`
 
-Rebooting the Pi will return the file system to read-only.
+Rebooting the Pi will return the file system to read-only.  The `sudo remount` command changes the SD drive from Read-Only to Read-Write.  When you need to make a change to a file, this command will need to be entered first.  Make sure after all changes have been made to reboot or shutdown the pi via the shutdown buttons and not just pull the plug, there is a possibility of drive corruption if the pi isnt shutdown correctly.  There is no risk of this when in read-only mode, which is default on reboot.
 
 # Fun facts and hacks
 
@@ -84,7 +86,7 @@ The following combinations and settings have been reported as successful by Digi
 * Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
 
-# Contributions
+# Contributing
 
 You guys are much better at documentation than I (KM6LYW) am, so please feel free to contribute early and often!
 
