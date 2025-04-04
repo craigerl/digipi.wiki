@@ -122,6 +122,13 @@ The following combinations and settings have been reported as successful by Digi
 ## Unsuitable Radios
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
 
+# Display Screen Compatibility
+
+DigiPi supports several (optional) display screens.  Note that not all suppliers are equal, i.e. they don't all work, especially the ones outside the Americas.  The following have been confirmed to work - please add to the list, especially from international suppliers.
+* 1.3" small screen ST7789 (240x240) PiZero2W TFT display [Adafruit](https://www.adafruit.com/product/4484) and [Amazon](https://amazon.com/gp/product/B08F9XTKGK)  ($15)
+* 2.8" medium screen ILI9341 (240x320) touch display:  [Adafruit](https://www.adafruit.com/product/2423)  ($45)
+* 3.5" large screen ILI9486 (320x480) display:  [Amazon](https://www.amazon.com/gp/product/B07V9WW96D)  ($25)
+
 # Contributing
 
 You guys are much better at documentation than I (KM6LYW) am, so please feel free to contribute early and often!
