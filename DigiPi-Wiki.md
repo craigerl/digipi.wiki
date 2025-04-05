@@ -108,7 +108,7 @@ The following combinations and settings have been reported as successful by Digi
 ## General HT aka Handy-Talkie Tips
 * HT operation with DigiPi isn't optimal, but can be made to work with adjusted expectations
 * Strongly consider an AIOC (All In One Cable) and a separate antenna, because rubber ducks can freeze up the AIOC through its vertical USB cable.  DigiRig interfaces also work - they cost a little more but can be reused for other radios with the appropriate cables
-* VOX is strongly discouraged due to slow triggering of PTT.  A Baofeng/BTECH APRS-K1 Audio Cable may work, barely, but they use a VOX circuit to trigger PTT instead of exposing a serial port for true PTT via RTS/DTS. KE8SAU thinks it's not worth the hassle now that AIOC boards cost about the same
+* VOX is strongly discouraged due to slow triggering of PTT
 * UV5R style radios are touch-and-go.  Some work and some don't due to poor receiver audio quality.  You're better off working with a beefier Yaesu, Icom, Kenwood, AnyTone, Tidradio, etc.  Just recognize that cheaper HTs will always have lesser receiver quality than the primo stuff, and that can really affect your digital receive performance
 * You'll want to disable squelch, turn off roger beeps and tweak settings to remove the squelch tail
 
