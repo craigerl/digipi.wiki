@@ -80,8 +80,8 @@ The following combinations and settings have been reported as successful by Digi
 
 ## Yaesu FTM-3100R and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
-* **Radio**: Turn the FTM-3100R speaker volume to 3 o'clock / 75%
-* **Alsamixer**: Hit F5, set speaker to -4db, mic to -20db, capture to -9db, 00 AGC, then "Save Configuration" on the main screen or "sudo alsactrl store"
+* **Radio**: Turn the FTM-3100R speaker volume to 75% (3 o'clock)
+* **Alsamixer**: From DigiPi's main menu, select `Audio` to bring up Alsamixer. Hit `F5`, set speaker to -4db, mic to -20db, capture to -9db, 00 AGC.  Exit to the main DigiPi menu then click `Save Configuration`
 
 ## Yaesu FTM-400DR and DigiRig Mobile
 * Craig_AZ says that the "Digirig Mobile Cable for Yaesu MiniDin10 9600-baud Data and CAT" from Amazon works but audio levels are a bit high by default (perhaps adjust Alsamixer inputs?)
@@ -116,10 +116,10 @@ The following combinations and settings have been reported as successful by Digi
 ## Tidradio H3 and AIOC
 * Scott/KE8SAU suggests the following...
 * **Radio**: Turn H3's speaker volume just a little under full
-* **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
-* Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
+* **Alsamixer**: From DigiPi's main menu, select `Audio` to bring up Alsamixer. Hit `F5`, set `AIOC Audio In` to 70, `AIOC Audio In 1` to 70, `AIOC Audio Out Volume` to 84 and `AIOC Audio Out Volume 1` to 84, then exit back to the main menu and click `Save Configuration`
+* Edit your `direwolf.*.conf` files to include `ARATE 48000`
 * In WSJT-X and JS8Call, select the "plughw" entry for the AIOC
-* Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
+* Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended
 
 ## Unsuitable Radios
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
