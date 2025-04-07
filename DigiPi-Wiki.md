@@ -107,7 +107,8 @@ The following combinations and settings have been reported as successful by Digi
 
 ## General HT aka Handy-Talkie Tips
 * HT operation with DigiPi isn't optimal, but can be made to work with adjusted expectations
-* Strongly consider an AIOC (All In One Cable) and a separate antenna, because rubber ducks can freeze up the AIOC through its vertical USB cable.  DigiRig interfaces also work - they cost a little more but can be reused for other radios with the appropriate cables
+* Strongly consider an AIOC (All In One Cable) and a separate antenna, because rubber ducks can freeze up the AIOC through its vertical USB cable.  In WSJT-X and JS8Call, select the "plughw" entry for the AIOC.
+* DigiRig interfaces also work - they cost a little more but can be reused for other radios with the appropriate cables
 * VOX is strongly discouraged due to slow triggering of PTT
 * UV5R style radios are touch-and-go.  Some work and some don't due to poor receiver audio quality.  You're better off working with a beefier Yaesu, Icom, Kenwood, AnyTone, Tidradio, etc.  Just recognize that cheaper HTs will always have lesser receiver quality than the primo stuff, and that can really affect your digital receive performance
 * You'll want to disable squelch, turn off roger beeps and tweak settings to remove the squelch tail
@@ -117,6 +118,7 @@ The following combinations and settings have been reported as successful by Digi
 * **Radio**: Turn H3's speaker volume just a little under full
 * **Alsamixer**: Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or "sudo alsactrl store"
 * Edit your direwolf.*.conf files to include "ARATE 48000" based on the maker's recommendations
+* In WSJT-X and JS8Call, select the "plughw" entry for the AIOC
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended by the maker
 
 ## Unsuitable Radios
