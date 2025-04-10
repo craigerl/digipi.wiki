@@ -87,6 +87,10 @@ The following combinations and settings have been reported as successful by Digi
 * Craig_AZ says that the "Digirig Mobile Cable for Yaesu MiniDin10 9600-baud Data and CAT" from Amazon works but audio levels are a bit high by default (perhaps adjust Alsamixer inputs?)
 * LeeMcC/KI5YPR also suggests that the Digirig cable for an older Yaesu FT2600M attaches to the 9600 pin on the radio. This attaches to the discriminator, not the audio. The output was higher than Direwolf wants, like 200, so he cut the trace in the Digirig to reduce gain by 20db, and now it reports around 25 for most APRS stations.  See DigiRig's online documentation for additional info
 
+## Icom IC-705
+* Craig/KM6LYW suggests the following...
+* **Radio**: Disable noise reduction, notch, and noise blanker [Function] key; use FM-D; double check Setup->Connectors, USB using "AF" (audio frequency)
+
 ## Xiego G90 and DigiRig Mobile
 * Bob/KD9YQK suggests the following...
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
