@@ -1,15 +1,15 @@
 
 # Getting Started
 
-[https://digipi.org](https://digipi.org)
+Absolutely the best place to start! -> [https://digipi.org](https://digipi.org)
 
-For reference, here is the main user doc for Direwolf: https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf
+Also, the main user doc for Direwolf is at -> https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf
 
 # Configuration
 
-Once you have the DigiPi Operating System image file downloaded you need to create a bootable microSD card for your Raspberry Pi.  
+Once you have the DigiPi Operating System image file downloaded, you need to create a bootable microSD card for your Raspberry Pi.  
 
-The OS image is small so large expensive cards are not needed. 16GB cards are inexpensive. DigiPi is designed to reduce the writes to the microSD card to extend the life of the card
+The OS image is small, so large SD cards are not needed. 16GB cards are inexpensive, and DigiPi is designed to reduce the writes to the microSD card to extend the life of the card.
 
 You can use the Raspberry Pi Imager or Balena Etcher for this.
 
@@ -39,7 +39,7 @@ Rebooting the Pi will return the file system to read-only.  The `sudo remount` c
 
 ## Interesting Interface Notes
 
-* **DigiRig Mobile vs. Lite**: The 'lite' version is pretty much a modified CM108 sound card with PTT.  The 'mobile' version is suspected to be similar, but with additional CAT control capabilities.  If your radio supports CAT control, get the Mobile one.  It not, then the Lite edition should do.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
+* **DigiRig Mobile vs. Lite**: The 'lite' version is pretty much a modified CM108 sound card with PTT.  The 'mobile' version is suspected to be similar, but with additional CAT control capabilities.  That means that if your radio supports CAT control, get the Mobile one.  It not, then the Lite edition should do nicely.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
 
 ## Initialization Checklist Template
 
