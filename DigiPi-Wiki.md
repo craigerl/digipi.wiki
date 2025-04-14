@@ -120,9 +120,9 @@ The following combinations and settings have been reported as successful by Digi
 * UV5R style radios are touch-and-go.  Some work and some don't due to poor receiver audio quality.  You're better off working with a beefier Yaesu, Icom, Kenwood, AnyTone, Tidradio, etc.  Just recognize that cheaper HTs will always have lesser receiver quality than the primo stuff, and that can really affect your digital receive performance
 * You'll want to disable squelch, turn off roger beeps and tweak settings to remove the squelch tail
 
-## Tidradio H3 and AIOC
+## Tidradio H3/H8 and AIOC
 * Scott/KE8SAU suggests the following...
-* **Radio**: Turn H3's speaker volume just a little under full
+* **Radio**: Turn the radio's speaker volume just a little under full
 * **Alsamixer**: From DigiPi's main menu, select `Audio` to bring up Alsamixer. Hit `F5`, set `AIOC Audio In` to 70, `AIOC Audio In 1` to 70, `AIOC Audio Out Volume` to 84 and `AIOC Audio Out Volume 1` to 84, then exit back to the main menu and click `Save Configuration`
 * Edit your `direwolf.*.conf` files to include `ARATE 48000`
 * In WSJT-X and JS8Call, select the "plughw" entry for the AIOC
