@@ -40,6 +40,7 @@ Rebooting the Pi will return the file system to read-only.  The `sudo remount` c
 ## Interesting Interface Notes
 
 * **Noise Filters** on cabling can reduce common mode noise.  DigiRig cables come with them, but USB cables between the Pi and audio interfaces like the DigiPi, AIOC, etc. may not.  Wrapping wires in [these](https://www.amazon.com/dp/B07PVKZ9PX?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) can go a go a long way towards avoiding sound card disconnections when your radio keys up.  You may also have to keep them a few inches away from radio antenna signal paths.
+* **Multiple DigiPi Installations**: If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
 * **DigiRig Mobile vs. Lite**: The 'lite' version is pretty much a modified CM108 sound card with PTT.  The 'mobile' version is suspected to be similar, but with additional CAT control capabilities.  That means that if your radio supports CAT control, get the Mobile one.  It not, then the Lite edition should do nicely.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
 
 ## Initialization Checklist Template
