@@ -39,6 +39,7 @@ Rebooting the Pi will return the file system to read-only.  The `sudo remount` c
 
 ## Interesting Interface Notes
 
+* **Noise Filters** on cabling to reduce common mode noise.  DigiRig cables come with them, but USB cables between the Pi and interfaces may not.  Wrapping wires in [these](https://www.amazon.com/dp/B07PVKZ9PX?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) can go a go a long way towards avoid sound card disconnections when your radio keys up.
 * **DigiRig Mobile vs. Lite**: The 'lite' version is pretty much a modified CM108 sound card with PTT.  The 'mobile' version is suspected to be similar, but with additional CAT control capabilities.  That means that if your radio supports CAT control, get the Mobile one.  It not, then the Lite edition should do nicely.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
 
 ## Initialization Checklist Template
