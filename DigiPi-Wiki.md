@@ -74,6 +74,7 @@ Radio Interface: DigiRig Mobile
 * "sudo remount" to make the file system writable
 * If using the ILI9468 display, flip the screen by opening a shell, issuing "sudo remount" and editing digibanner.py and direwatch.py. Change LOWER_RIGHT to UPPER_LEFT
 * Adjust Audio levels for your Radio and Interface
+* If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
 ```
 
 # Radio and Interface Settings
