@@ -153,7 +153,7 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * Android / Brave 1.62.123
 * Android / Brave 1.68.128
 
-**Unsupported/Broken**
+**Unsupported / Broken**
 * x
 * x
 * x
