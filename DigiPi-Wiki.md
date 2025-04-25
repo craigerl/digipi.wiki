@@ -141,7 +141,7 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * 3.5" large screen ILI9486 (320x480) display:  [Amazon](https://www.amazon.com/gp/product/B07V9WW96D)  ($25)
 
 # Web Browser support
-(Tested / Working)
+Tested / Working
 * ipadOS / Safari 18.1.1
 * ipadOS / Safari 18.0.1
 * ipadOS / Safari 18.4.1
@@ -153,10 +153,10 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * Android / Brave 1.62.123
 * Android / Brave 1.68.128
 
-(Web Browser Unsupported/Broken)
-* 
-*
-*
+Unsupported/Broken
+* x
+* x
+* x
 
 # Contributing
 
