@@ -154,10 +154,9 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * Android / Brave 1.68.128
 
 # Web Browser Unsupported/Broken
-* _____
-* _____
-* IOS?
-* _____
+* 
+*
+*
 
 # Contributing
 
