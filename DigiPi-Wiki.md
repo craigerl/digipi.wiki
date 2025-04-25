@@ -140,6 +140,25 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * 2.8" medium screen ILI9341 (240x320) touch display:  [Adafruit](https://www.adafruit.com/product/2423)  ($45)
 * 3.5" large screen ILI9486 (320x480) display:  [Amazon](https://www.amazon.com/gp/product/B07V9WW96D)  ($25)
 
+# Web Browser support
+(on/off slider switches in particular)
+* ipadOS / Safari 18.1.1
+* ipadOS / Safari 18.0.1
+* ipadOS / Safari 18.4.1
+* ipadOS / Brave 1.73.97
+* Ubuntu / Brave 1.74.51
+* Ubuntu / Firefox 137.0
+* MacOS / Safari 18.3.1
+* MacOS / Brave 1.75.181
+* Android / Brave 1.62.123
+* Android / Brave 1.68.128
+
+# Web Browser Unsupported/Broken
+* _____
+* _____
+* IOS?
+* _____
+
 # Contributing
 
 You guys are much better at documentation than I (KM6LYW) am, so please feel free to contribute early and often!
