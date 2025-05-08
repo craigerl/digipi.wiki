@@ -152,6 +152,7 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * MacOS / Brave 1.75.181
 * Android / Brave 1.62.123
 * Android / Brave 1.68.128
+* Amazon / Silk Browser 134.3.25.6998.207.10
 
 **Unsupported / Broken**
 * x
