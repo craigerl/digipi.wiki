@@ -159,7 +159,7 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * x
 * x
 
-** Note: Safari on/off sliders don't "slide" when clicked, click and wait three seconds for them to move and turn green.
+** Note: Safari Browser on/off sliders don't "slide" when clicked, click and wait three seconds for them to move and turn green.
 
 # Contributing
 
