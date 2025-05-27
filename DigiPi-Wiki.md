@@ -37,6 +37,10 @@ Rebooting the Pi will return the file system to read-only.  The `sudo remount` c
 
 # Fun facts and hacks
 
+## Make DigiPi Services Start at Boot
+
+To make one or more services auto-start at boot, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
+
 ## Interesting Interface Notes
 
 * **Noise Filters** on cabling can reduce common mode noise.  DigiRig cables come with them, but USB cables between the Pi and audio interfaces like the DigiPi, AIOC, etc. may not.  Wrapping wires in [these](https://www.amazon.com/dp/B07PVKZ9PX?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) can go a go a long way towards avoiding sound card disconnections when your radio keys up.  You may also have to keep them a few inches away from radio antenna signal paths.
