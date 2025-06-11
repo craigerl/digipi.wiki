@@ -102,6 +102,11 @@ The following combinations and settings have been reported as successful by Digi
 * Bob/KD9YQK suggests the following...
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
 
+## Yaesu FT-991
+* KM6LYW suggests the following...
+* ![image](https://github.com/user-attachments/assets/26cdc3c9-5ad4-4345-8a0d-d7aa64075ad3)
+* Here's a great video that more fully explains the process: https://www.youtube.com/watch?v=MwygYBBgCcw&t=1129s
+
 ## Yaesu FT-857D and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
 * **Radio**: The 857 is capable of CAT control, so be sure to set the radio up for digital modes.  WC0O has a good video on this at https://www.youtube.com/watch?v=zVUVYwo0Eh0
