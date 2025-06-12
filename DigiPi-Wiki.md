@@ -103,7 +103,7 @@ The following combinations and settings have been reported as successful by Digi
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
 
 ## Yaesu FT-991
-* Craig/KM6LYW suggests the following...
+Craig/KM6LYW suggests the following...
 
 * 028 GPS/232C SELECT   RS232C
 * 029 232C RATE         38400bps
