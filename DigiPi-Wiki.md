@@ -120,7 +120,7 @@ Craig/KM6LYW suggests the following...
 * 077 FM PKT PORT SELECT USB
 * 078 FM PKT TX GAIN     4
 
-* Here's a great video that more fully explains the process: https://www.youtube.com/watch?v=MwygYBBgCcw&t=1129s
+Here's a great video that more fully explains the process: https://www.youtube.com/watch?v=MwygYBBgCcw&t=1129s
 
 ## Yaesu FT-857D and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
