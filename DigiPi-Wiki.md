@@ -104,7 +104,22 @@ The following combinations and settings have been reported as successful by Digi
 
 ## Yaesu FT-991
 * Craig/KM6LYW suggests the following...
-* **Radio**: ![image](https://github.com/user-attachments/assets/26cdc3c9-5ad4-4345-8a0d-d7aa64075ad3)
+
+* 028 GPS/232C SELECT   RS232C
+* 029 232C RATE         38400bps
+* 031 CAT RATE          38400bps
+* 038 MIC SCAN RESUME    PAUSE
+* 062 DATA MODE          OTHERS
+* 064 OTHER DISP (SSB)   1500Hz
+* 065 OTHER SHIFT (SSB)  1500Hz
+* 066 DATA LCUT FREQ     OFF
+* 068 DATA HCUT FREQ     OFF
+* 072 DATA PORT SELECT   USB
+* 073 DATA OUT LEVEL     50
+* 075 FM OUT LEVEL       100
+* 077 FM PKT PORT SELECT USB
+* 078 FM PKT TX GAIN     4
+
 * Here's a great video that more fully explains the process: https://www.youtube.com/watch?v=MwygYBBgCcw&t=1129s
 
 ## Yaesu FT-857D and DigiRig Mobile
