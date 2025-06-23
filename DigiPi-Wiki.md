@@ -23,7 +23,10 @@ And Balena Etcher here:
 
 
 # Usage
-How to extract the ADIF logs from DigiPi using the scp command from a terminal
+
+WSJT-X adi logs are now available for download at http://digipi/logs/
+
+You can also copy them over using scp/sftp, Filezilla, for example,
 
  `scp pi@10.XX.XX.XX:~/.local/share/WSJT-X/wsjtx_log.adi “C:\Users\NAME\Desktop`
 
