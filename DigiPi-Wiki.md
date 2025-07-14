@@ -155,6 +155,59 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 * In WSJT-X and JS8Call, select the "plughw" entry for the AIOC
 * Note that transmissions through a rubber duck antenna may cause the AIOC to freeze or reset, so an external antenna is strongly recommended
 
+## Yaesu FT-710 (and possibly FTDX10)
+
+The FT710 has a limited audio chip, requiring 44100 sample rates.  Most apps use 48000, but the chip emits popping/cracking when transmitting at 48000.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi
+from the command line:
+
+sudo remount
+
+sudo nano /usr/share/alsa/alsa.conf
+""""""""""""""""""""""""""""""""""""
+defaults.pcm.dmix.rate 44100            
+""""""""""""""""""""""""""""""""""""
+
+nano ~/.asoundrc
+""""""""""""""""""""""""""""""""""""
+pcm.ARDOP {
+   type plug
+   slave.pcm "dmix"
+}
+
+# force 44100
+pcm.!default {
+type rate
+slave {
+       pcm "plughw:0,0"
+       rate 44100
+      }
+}
+""""""""""""""""""""""""""""""""""""
+
+
+JS8Call Audio tab:
+   Audio input:  plughw:CARD=Device,DEV=0
+   Audio output: default  
+
+APRS HF TNC/igate:
+nano direwolf.tnc300b.conf
+"""""""""""""""""""""""""""""""""""""""
+#PTT RIG RIGNUMBER DEVICEFILE 38400      ## append 38400, to this line
+"""""""""""""""""""""""""""""""""""""""
+
+
+ARDOP:
+
+nano ardop.sh   
+"""""""""""""""""""""""""""""""""""""""""""""""""""""
+cd /tmp && /usr/local/bin/piardopc 8515 default ARDOP
+"""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+
+
+
+
 # Unsuitable Hardware
 * **Radioditty DB20G/UV** aka **AnyTone AT-779UV** - Bob/KD9YQK determined there is no dedicated PTT pin in the Mic connection. VOX is undesirable.  You'd probably have to solder directly into the microphone so that a letter A was sent to the radio to trigger PTT.
 * **IQaudio Codec Zero** boards have been problematic according to some users.  It's worth a try if you already own one, but the others listed on digipi.org are recommended for new builds
