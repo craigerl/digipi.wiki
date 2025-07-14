@@ -160,6 +160,7 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 The FT710 has a limited audio chip, requiring 44100 sample rates.  Most apps use 48000, but the chip emits popping/cracking when transmitting at 48000.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi
 from the command line:
 
+```
 sudo remount
 
 sudo nano /usr/share/alsa/alsa.conf
@@ -202,10 +203,7 @@ nano ardop.sh
 """""""""""""""""""""""""""""""""""""""""""""""""""""
 cd /tmp && /usr/local/bin/piardopc 8515 default ARDOP
 """""""""""""""""""""""""""""""""""""""""""""""""""""
-
-
-
-
+```
 
 
 # Unsuitable Hardware
