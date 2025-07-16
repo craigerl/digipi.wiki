@@ -157,16 +157,16 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 
 ## Yaesu FT-710 (and possibly FTDX10)
 
-The FT710 has a limited audio chip, requiring 44100 sample rates.  Most apps use 48000, but the chip emits popping/cracking when transmitting at 48000.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi
-from the command line:
+The FT710 crackls/pops with a Raspberry Pi when using 48000 audio sample rates.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi from the command line:
 
 ```
 sudo remount
 
-sudo nano /usr/share/alsa/alsa.conf
+**sudo nano /usr/share/alsa/alsa.conf**
 """"""""""""""""""""""""""""""""""""
 defaults.pcm.dmix.rate 44100            
 """"""""""""""""""""""""""""""""""""
+
 
 nano ~/.asoundrc
 """"""""""""""""""""""""""""""""""""
@@ -185,10 +185,6 @@ slave {
 }
 """"""""""""""""""""""""""""""""""""
 
-
-JS8Call Audio tab:
-   Audio input:  plughw:CARD=Device,DEV=0
-   Audio output: default  
 
 APRS HF TNC/igate:
 nano direwolf.tnc300b.conf
