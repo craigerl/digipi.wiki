@@ -162,7 +162,7 @@ The FT710 crackls/pops with a Raspberry Pi when using 48000 audio sample rates. 
 ```
 sudo remount
 
-**sudo nano /usr/share/alsa/alsa.conf**
+sudo nano /usr/share/alsa/alsa.conf
 """"""""""""""""""""""""""""""""""""
 defaults.pcm.dmix.rate 44100            
 """"""""""""""""""""""""""""""""""""
