@@ -157,7 +157,7 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 
 ## Yaesu FT-710 (and possibly FTDX10)
 
-The FT710 crackls/pops with a Raspberry Pi when using 48000 audio sample rates.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi from the command line:
+The FT710 transmit crackls/pops with a Raspberry Pi when using 48000 audio sample rates.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi from the command line:
 
 ```
 sudo remount
