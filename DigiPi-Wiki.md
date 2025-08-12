@@ -157,7 +157,8 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 
 ## Yaesu FT-710 (and possibly FTDX10)
 
-The FT710 transmit crackls/pops with a Raspberry Pi when using 48000 audio sample rates.  So, everything needs to be forced to use 44100.  Make the following edits to your DigiPi from the command line:
+The FT710 transmit crackles/pops with a Raspberry Pi when using 48000 audio sample rates.  So, everything needs to be forced to use 44100. 
+To switch your DigiPi to 44100, click *Shell* on the DigiPi home page, login:pi, password:raspberry  and Make the following edits to the files on your DigiPi from the command line:
 
 ```
 sudo remount
@@ -166,7 +167,6 @@ sudo nano /usr/share/alsa/alsa.conf
 """"""""""""""""""""""""""""""""""""
 defaults.pcm.dmix.rate 44100            
 """"""""""""""""""""""""""""""""""""
-
 
 nano ~/.asoundrc
 """"""""""""""""""""""""""""""""""""
@@ -185,15 +185,10 @@ slave {
 }
 """"""""""""""""""""""""""""""""""""
 
-
-APRS HF TNC/igate:
 nano direwolf.tnc300b.conf
 """""""""""""""""""""""""""""""""""""""
 #PTT RIG RIGNUMBER DEVICEFILE 38400      ## append 38400, to this line
 """""""""""""""""""""""""""""""""""""""
-
-
-ARDOP:
 
 nano ardop.sh   
 """""""""""""""""""""""""""""""""""""""""""""""""""""
