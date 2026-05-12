@@ -42,7 +42,7 @@ Rebooting the Pi will return the file system to read-only.  The `sudo remount` c
 
 ## Make DigiPi Services Start at Boot
 
-To make one or more services auto-start at boot, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
+Newer versions of DigiPi allow you to select a service to automatically start at boot. On older versions, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
 
 ## Interesting Interface Notes
 
