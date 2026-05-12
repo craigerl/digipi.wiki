@@ -149,7 +149,7 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 
 ## Tidradio H3/H8 and AIOC
 * Scott/KE8SAU suggests the following...
-* **Radio**: Turn the radio's speaker volume just a little under full
+* **Radio**: Turn the radio's speaker volume just a little under full and turn off squelch
 * **Alsamixer**: From DigiPi's main menu, select `Audio` to bring up Alsamixer. Hit `F5`, set `AIOC Audio In` to 70, `AIOC Audio In 1` to 70, `AIOC Audio Out Volume` to 84 and `AIOC Audio Out Volume 1` to 84, then exit back to the main menu and click `Save Configuration`
 * Edit your `direwolf.*.conf` files to include `ARATE 48000`
 * In WSJT-X and JS8Call, select the "plughw" entry for the AIOC
