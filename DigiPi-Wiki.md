@@ -101,6 +101,11 @@ The following combinations and settings have been reported as successful by Digi
 * Craig/KM6LYW suggests the following...
 * **Radio**: Disable noise reduction, notch, and noise blanker [Function] key; use FM-D; double check Setup->Connectors, USB using "AF" (audio frequency)
 
+## Yaesu FT-817
+* Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
+* Edit /etc/systemd/system/rigctld.service
+* ExecStart=/usr/bin/rigctld -m 1020 -r /dev/ttyUSB0 -s 38400 -P RTS
+
 ## Xiego G90 and DigiRig Mobile
 * Bob/KD9YQK suggests the following...
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
