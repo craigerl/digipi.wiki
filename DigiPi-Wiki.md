@@ -214,6 +214,10 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 * 2.8" medium screen ILI9341 (240x320) touch display:  [Adafruit](https://www.adafruit.com/product/2423)  ($45)
 * 3.5" large screen ILI9486 (320x480) display:  [Amazon](https://www.amazon.com/gp/product/B07V9WW96D)  ($25)
 
+# WiFi wont connect, Spectrum routers
+It's still not clear why, but some Spectrum wifi/router environments will not work with Pi/DigiPi, this article may help,
+https://unix.stackexchange.com/questions/420640/unable-to-connect-to-any-wifi-with-networkmanager-due-to-error-secrets-were-req
+
 # Web Browser support
 **Tested / Working**
 * ipadOS / Safari 18.1.1
