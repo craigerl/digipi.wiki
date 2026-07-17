@@ -224,6 +224,7 @@ Additionally appending this to /etc/NetworkManager/NetworkManager.conf may help
 wifi.scan-rand-mac-address=no
 ```
 
+Spectrum manages their WiFi access points. The SSID (network name) for both 5 GHz and 2.4GHz are the same. Spectrum won't let you name the 2.4 GHz network to something unique so your 2.4 GHz only devices like DigiPi (or m1ke) can properly find and connect. Spectrum's solution is to call support and they will turn off the 5 GHz side for 30 minutes so you can connect. Still a bad idea since their router tries to steer the devices back to 5 GHz once the 30 minutes expires. 
 
 # Web Browser support
 **Tested / Working**
