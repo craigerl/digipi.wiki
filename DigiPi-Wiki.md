@@ -218,6 +218,13 @@ DigiPi supports several (optional) display screens.  Note that not all suppliers
 It's still not clear why, but some Spectrum wifi/router environments will not work with Pi/DigiPi, this article may help,
 https://unix.stackexchange.com/questions/420640/unable-to-connect-to-any-wifi-with-networkmanager-due-to-error-secrets-were-req
 
+Additionally appending this to /etc/NetworkManager/NetworkManager.conf may help
+```
+[device]
+wifi.scan-rand-mac-address=no
+```
+
+
 # Web Browser support
 **Tested / Working**
 * ipadOS / Safari 18.1.1
