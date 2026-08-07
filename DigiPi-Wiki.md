@@ -247,6 +247,11 @@ Spectrum manages their WiFi access points. The SSID (network name) for both 5 GH
 
 ** Note: Safari Browser on/off sliders don't "slide" when clicked, click and wait three seconds for them to move and turn green.
 
+# Supplemental Projects
+
+* Thanks to Scott for building a DigiPi/WeeWx weather station:
+https://github.com/sonoaltercocker/Scott-weewx-aprs/blob/master/Aug%205%20Markdown%20Augmenting%20a%20DigiPi%20build%20with%20WeeWx%20and%20Ecowitt%20Weather%20Station%20WBGT%20measurements_04-08-2026_03%3A18%3A11.md
+
 # Contributing
 
 You guys are much better at documentation than I (KM6LYW) am, so please feel free to contribute early and often!
