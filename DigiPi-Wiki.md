@@ -87,6 +87,8 @@ Radio Interface: DigiRig Mobile
 
 ## Make Hotspot use 5G instead of 2.4Ghz Wifi
 
+Note: Pi Zero2W does not have 5G hardware, so this is for 3A+, 3B+, 4B, 5, etc.
+
 * Add Country Code for Wifi
 ```
 sudo remount
