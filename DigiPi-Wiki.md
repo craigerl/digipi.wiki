@@ -88,13 +88,16 @@ Radio Interface: DigiRig Mobile
 ## Make Hotspot use 5G instead of 2.4Ghz Wifi
 
 * Add Country Code for Wifi
+```
 sudo remount
 sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
 country=US   # or FR, DE, GB, etc
-
+```
 * Change wifi band
+```
 sudo nano /etc/NetworkManager/system-connections/hotspot.nmconnection
 band=a
+```
 
 # Radio and Interface Settings
 
