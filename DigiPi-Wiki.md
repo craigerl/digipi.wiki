@@ -84,6 +84,18 @@ Radio Interface: DigiRig Mobile
 * If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
 ```
 
+
+## Make Hotspot use 5G instead of 2.4Ghz Wifi
+
+* Add Country Code for Wifi
+sudo remount
+sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+country=US   # or FR, DE, GB, etc
+
+* Change wifi band
+sudo nano /etc/NetworkManager/system-connections/hotspot.nmconnection
+band=a
+
 # Radio and Interface Settings
 
 The following combinations and settings have been reported as successful by DigiPi users wishing for good starting points.
