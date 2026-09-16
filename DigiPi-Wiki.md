@@ -3,9 +3,7 @@
 
 Absolutely the best place to start! -> [https://digipi.org](https://digipi.org)
 
-Also, the main user doc for Direwolf is at -> https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf
-
-# Configuration
+# SDcard for Raspberry Pi
 
 Once you have the DigiPi Operating System image file downloaded, you need to create a bootable microSD card for your Raspberry Pi.  
 
@@ -21,49 +19,19 @@ And Balena Etcher here:
 
 [https://etcher-docs.balena.io/?&](https://etcher-docs.balena.io/?&)
 
-
-# Usage
-
-WSJT-X adi logs are now available for download at http://digipi/logs/
-
-You can also copy them over using scp/sftp, Filezilla, for example,
-
- `scp pi@10.XX.XX.XX:~/.local/share/WSJT-X/wsjtx_log.adi “C:\Users\NAME\Desktop`
-
-***
-
-If you need to edit something on the file system, you must use the following command:
-
-`sudo remount`
-
-Rebooting the Pi will return the file system to read-only.  The `sudo remount` command changes the SD drive from Read-Only to Read-Write.  When you need to make a change to a file, this command will need to be entered first.  Make sure after all changes have been made to reboot or shutdown the pi via the shutdown buttons and not just pull the plug, there is a possibility of drive corruption if the pi isnt shutdown correctly.  There is no risk of this when in read-only mode, which is default on reboot.
-
-# Fun facts and hacks
-
-## Make DigiPi Services Start at Boot
-
-Newer versions of DigiPi allow you to select a service to automatically start at boot. On older versions, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
-
-## Interesting Interface Notes
-
-* **Noise Filters** on cabling can reduce common mode noise.  DigiRig cables come with them, but USB cables between the Pi and audio interfaces like the DigiPi, AIOC, etc. may not.  Wrapping wires in [these](https://www.amazon.com/dp/B07PVKZ9PX?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) can go a go a long way towards avoiding sound card disconnections when your radio keys up.  You may also have to keep them a few inches away from radio antenna signal paths.
-* **Multiple DigiPi Installations**: If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
-* **DigiRig Mobile vs. Lite**: The 'lite' version is pretty much a modified CM108 sound card with PTT.  The 'mobile' version is suspected to be similar, but with additional CAT control capabilities.  That means that if your radio supports CAT control, get the Mobile one.  It not, then the Lite edition should do nicely.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
+After you have written the DigiPi image file to the card, insert it into the Raspberry Pi and power it up.
 
 ## Initialization Checklist Template
 
 Create your own to speed up upgrades and re-installations!
 
+* When it boots the first time, PtP WiFi network SSID is 'DigiPi' with passphrase: abcdefghij
+* Browse to 10.0.0.5.  Note that digipi.local may also work, but the raw IP address is reliable.
+* Go to the WiFi Setup screen and connect it to home network (entering home network SSID and password) to make the next steps easier
 ```
 ============================
 DigiPi Initialization Screen
 ============================
-
-* When it boots the first time, PtP WiFi network is DigiPi/abcdefghij
-* Browse to 10.0.0.5.  Note that digipi.local may also work, but the raw IP address is reliable.
-* Go to the WiFi Setup screen and connect it to home network to make the next steps easier
-* Be careful installing big additional packages without first expanding the file system using the instructions at https://github.com/KD9YQK/digipi_plus/blob/main/extend_filesystem.md
-
 Callsign: {yours}
 Winlink Password: {yours}
 APRS Password: {yours}
@@ -76,14 +44,45 @@ Screen Type: ILI9486 320x480
 Enable FLRig: {unchecked}
 Large Display: {checked}
 Radio Interface: DigiRig Mobile
-
-* Local login is pi/raspberry - change this after rebooting and updating the OS
-* "sudo remount" to make the file system writable
-* If using the ILI9468 display, flip the screen by opening a shell, issuing "sudo remount" and editing digibanner.py and direwatch.py. Change LOWER_RIGHT to UPPER_LEFT
-* Adjust Audio levels for your Radio and Interface
-* If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
 ```
 
+# Usage
+
+You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open.
+<img src="https://craiger.org/digipi/index.phone.screenshot.2.png" height="500" alt="screenshot">  
+
+
+# Fun facts and hacks
+
+## Make DigiPi Services Start at Boot
+
+Newer versions of DigiPi allow you to select a service to automatically start at boot. On older versions, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
+
+
+# Accessing internal info
+
+* Local login is user: pi password: raspberry - change this after rebooting and updating the OS. You can get to this via ssh from any device on your local WiFi net or the DigiPi Shell menu item.
+* "sudo remount" to make the file system writable
+* Be careful installing big additional packages without first expanding the file system using the instructions at https://github.com/KD9YQK/digipi_plus/blob/main/extend_filesystem.md
+* If using the ILI9468 display, flip the screen by opening a shell, issuing "sudo remount" and editing digibanner.py and direwatch.py. Change LOWER_RIGHT to UPPER_LEFT
+* Adjust Audio levels for your Radio and Interface. See the DigiPi Audio menu item.
+* If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
+
+WSJT-X adi logs are now available for download at http://digipi/logs/
+
+You can also copy them over using scp/sftp, Filezilla, for example,
+
+ `scp pi@10.XX.XX.XX:~/.local/share/WSJT-X/wsjtx_log.adi “C:\Users\NAME\Desktop`
+
+Also, the main user doc for Direwolf (software modem/TNC) is at -> https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf
+
+***
+
+If you need to edit something on the file system, you must use the following command:
+
+`sudo remount`
+
+Rebooting the Pi will return the file system to read-only.  The `sudo remount` command changes the SD drive from Read-Only to Read-Write.  When you need to make a change to a file, this command will need to be entered first.  Make sure after all changes have been made to reboot or shutdown the pi via the shutdown buttons and not just pull the plug, there is a possibility of drive corruption if the pi isnt shutdown correctly.  There is no risk of this when in read-only mode, which is default on reboot.
 
 ## Make Hotspot use 5G instead of 2.4Ghz Wifi
 
@@ -101,7 +100,14 @@ sudo nano /etc/NetworkManager/system-connections/hotspot.nmconnection
 band=a
 ```
 
+
 # Radio and Interface Settings
+
+## Interesting Interface Notes
+
+* **Noise Filters** on cabling can reduce common mode noise.  DigiRig cables come with them, but USB cables between the Pi and audio interfaces like the DigiPi, AIOC, etc. may not.  Wrapping wires in [these](https://www.amazon.com/dp/B07PVKZ9PX?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1) can go a go a long way towards avoiding sound card disconnections when your radio keys up.  You may also have to keep them a few inches away from radio antenna signal paths.
+* **Multiple DigiPi Installations**: If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
+* **DigiRig Mobile vs. Lite**: The 'Lite' version is pretty much a modified CM108 sound card with PTT.  The 'Mobile' version is similar, but with an additional serial port that provides for CAT control capabilities.  That means that if your radio supports CAT control, get the Mobile.  It not, then the Lite edition should do nicely.  Alternatively modify your own $6 CM108 USB sound card to act like a DigiRig Lite if you don't mind making a project of it, but you'll need a steady soldering hand!
 
 The following combinations and settings have been reported as successful by DigiPi users wishing for good starting points.
 
@@ -117,6 +123,26 @@ The following combinations and settings have been reported as successful by Digi
 ## Icom IC-705
 * Craig/KM6LYW suggests the following...
 * **Radio**: Disable noise reduction, notch, and noise blanker [Function] key; use FM-D; double check Setup->Connectors, USB using "AF" (audio frequency)
+
+## Icom IC-7000 and DigiRig Mobile
+* DigiPi Initialization, Radio Interface: DigiRig Mobile: _DigiPi does not properly configure rigctld for IC-7000_
+* In the radio's Set Mode: OTH, set CI-V Baud Rate 19200, CI-V Address 70h and CI-V Transceive OFF
+* `sudo nano /etc/systemd/system/rigctld.service` Update the ExecStart= line to:  
+`ExecStart=/usr/bin/rigctld -m 3060 -r /dev/ttyUSB0 -s 19200 -C serial_handshake=None -C rts_state=OFF -C dtr_state=OFF`  
+Save the file. (3060 is the Hamlib radio profile number for IC-7000, CAT is used for PTT, not RTS). 
+* Reload and restart the service:  
+`sudo systemctl daemon-reload`   
+`sudo systemctl start rigctld`
+* Testing rigctl from the command line:
+`rigctl -m 2`
+  * You get a Rig command: prompt
+  * commands are:
+    * f returns current radio freq
+    * F 144390000 set radio freq
+    * T 1 engage PTT
+    * T 0 release PTT
+    * q exit
+* If those tests work, you have properly configured rigctld
 
 ## Yaesu FT-817
 * Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
@@ -163,7 +189,7 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 
 ## General HT aka Handy-Talkie Tips
 * HT operation with DigiPi isn't optimal, but can be made to work with adjusted expectations
-* Strongly consider an AIOC (All In One Cable) and a separate antenna, because rubber ducks can freeze up the AIOC through its vertical USB cable.  In WSJT-X and JS8Call, select the "plughw" entry for the AIOC.
+* Strongly consider an AIOC (All In One Cable) and a separate antenna, because rubber ducks can freeze up the AIOC through its vertical USB cable.  Install ferrite chokes on USB cables. In WSJT-X and JS8Call, select the "plughw" entry for the AIOC.
 * DigiRig interfaces also work - they cost a little more but can be reused for other radios with the appropriate cables
 * VOX is strongly discouraged due to slow triggering of PTT
 * UV5R style radios are touch-and-go.  Some work and some don't due to poor receiver audio quality.  You're better off working with a beefier Yaesu, Icom, Kenwood, AnyTone, Tidradio, etc.  Just recognize that cheaper HTs will always have lesser receiver quality than the primo stuff, and that can really affect your digital receive performance
@@ -253,9 +279,11 @@ Spectrum manages their WiFi access points. The SSID (network name) for both 5 GH
 * Ubuntu / Firefox 137.0
 * MacOS / Safari 18.3.1
 * MacOS / Brave 1.75.181
+* MacOS / Chrome Browser 153.0.8010.36
 * Android / Brave 1.62.123
 * Android / Brave 1.68.128
 * Amazon / Silk Browser 134.3.25.6998.207.10 
+* Windows / Chrome Browser 152.0.7977.84
 
 **Unsupported / Broken**
 * x
