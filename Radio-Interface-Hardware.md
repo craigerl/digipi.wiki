@@ -1,7 +1,7 @@
 Info about hardware to connect a DigiPi to a radio
 
 ## Digirig
-There are two Digirig models: Digirig Mobile and Digirig Lite. Mobile includes CAT control for rigs that can be remote controlled. Lite is for rigs without CAT, it just provides the audio interface and PTT.
+There are two Digirig models: [Digirig Mobile]((https://digirig.net/product/digirig-mobile/) ) and [Digirig Lite](https://digirig.net/product/digirig-lite/). Mobile includes CAT control for rigs that can be remote controlled. Lite is for rigs without CAT, it just provides the audio interface and PTT.
 
 * [Budget HT article](https://digirig.net/vhf-uhf-digital-modes-with-budget-hts/)
 
@@ -32,3 +32,18 @@ I've also noticed it tends to happen less frequently on UHF than vhf
 ## TOADS board
 
 * [TOADS board](https://temporarilyoffline.com/products/toads-digital-interface)
+
+## DigiPi Hat
+
+[DigiPi Hat](https://elekitsorparts.com/product/new-digipi-hat-ham-radio-digi-modes-aprs-ft8-ft4-winlink-from-raspberry-pi-km6lyw-digipi-image/)
+
+## FE-PI hat
+
+[fe-pi audio sound card](https://wb7fhc.com/fe-pi.html)
+
+## Nexus DR-X
+
+[Nexus DR-X](https://wb7fhc.com/intro.html)
+
+## SignalLink
+[text](url)
