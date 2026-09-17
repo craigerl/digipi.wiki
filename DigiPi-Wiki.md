@@ -62,6 +62,8 @@ Newer versions of DigiPi allow you to select a service to automatically start at
 
 Very detailed info: [Setting Your TNC's Audio Drive Level](https://www.febo.com/packet/layer-one/transmit.html)
 
+[Video: Packet Radio - It's all about the volume levels](https://www.youtube.com/watch?v=A0A7_TLvxEI)
+
 
 # Accessing internal info
 
@@ -122,6 +124,10 @@ band=a
 
 
 # Radio and Interface Settings
+
+## Hamlib
+
+Hamlib is software that most Linux apps use to control radios. [Documentation](https://hamlib.sourceforge.net/html/rigctl.1.html)
 
 ## Interesting Interface Notes
 
