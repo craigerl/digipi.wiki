@@ -83,7 +83,18 @@ You can also copy them over using scp/sftp, Filezilla, for example,
 
 ### Direwolf
 
-Also, the main user doc for Direwolf (software modem/TNC) is at -> https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf  
+Direwolf is a software modem/TNC. 
+
+The main user doc for Direwolf (software modem/TNC) is at -> [[text](https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf)](https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf) 
+
+You need to look at the running Direwolf config file to see what kinds of beacons are configured and look at the direwolf startup screen to see what it says it's using, etc.
+
+It's an unmolested position beacon just as Craig included in the distro. No changes other than changing path to RF as Craig included in the comment
+`#put us on aprs.fi map via internet
+#change sendto=IG to sendto=RF to send beacons over RF
+PBEACON sendto=RF compress=1 delay=00:15 every=30:00 symbol="igate" overlay=R lat=42.8226 long=-71.6278 comment=" DigiPi http://digipi.org/"`
+
+To see what Direwolf is doing, go to the main DigiPi web interface and click on the "Shell" option.  A new browser window will open and give the password for the "pi" account (raspberry).  Once there, run the command: `tail -f /run/direwolf.log`   Now, back to the main Digipi UI interface, and start your desired APRS service by clicking on it and see the slider turn green. ack in the Shell window, youll see what's happening with Direwolf.
 
 * Go into Shell, you can manually stop direwolf and restart it in calibrate mode.  
 `sudo killall direwolf`  
