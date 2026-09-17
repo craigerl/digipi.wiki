@@ -14,6 +14,7 @@ This page is intended to collect documentation on teh various apps that are incl
 - Winlink Client
   - PatEmail - Web-based inbox/outbox email interface
   - ARDOP - Sound modem to connect to Winlink Servers around the globe over HF
+  - Mercury - High data-rate software modem to connect to Winlink Servers around the globe over HF and FM
   - Supports [WoAD](https://woad.sumusltd.com/) Android app - Connects to DigiPi wirelessly via TNC/KISS Interface (Wi-Fi or Bluetooth)
 - AX.25 Networking
   - Radio connected network protocol used for Winlink/node services
@@ -21,10 +22,10 @@ This page is intended to collect documentation on teh various apps that are incl
 - Node Services
   - Run your own Bulletin Board Service (BBS) or messaging service
   - Connect to other nodes via intermediate nodes
-- WSJTX
-- SSTV - Slow Scan TV
-- JS8Call
-- FLDigi
+- WSJTX - Communicate using FT8 digital text mode
+- SSTV - Slow Scan TV images
+- JS8Call - keyboard to keyboard chatting
+- FLDigi - Communicate using legacy HF digital modes, starting with CW, RTTY, PSK, etc, etc
 - GPS
 - System tools
   - WiFi - configure DigiPi for a WiFi network
