@@ -1,4 +1,6 @@
-This page is intended to collect documentation on teh various apps that are included in a DigiPi. Here's an incomplete list:
+This page is intended to collect documentation on the various apps that are included in a DigiPi. Please contribute to this page - write a paragraph describing what an app does. Write a getting started tutorial for an app. Add links to documentation, videos, etc. Editing a Wiki page is not very difficult. Click the Edit button... 
+
+# Here's a list of apps:
 
 - Packet Radio Terminal Node Controller
   - KISS Interface (via Wi-Fi or Bluetooth)
