@@ -58,6 +58,10 @@ You enable and disable subsystems on the DigiPi menu by setting on/off sliders. 
 
 Newer versions of DigiPi allow you to select a service to automatically start at boot. On older versions, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
 
+## Understanding TNC audio
+
+Very detailed info: [Setting Your TNC's Audio Drive Level](https://www.febo.com/packet/layer-one/transmit.html)
+
 
 # Accessing internal info
 
