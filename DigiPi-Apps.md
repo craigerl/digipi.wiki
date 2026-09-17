@@ -29,11 +29,11 @@ This page is intended to collect documentation on the various apps that are incl
 - JS8Call - keyboard to keyboard chatting
 - FLDigi - Communicate using legacy HF digital modes, starting with CW, RTTY, PSK, etc, etc
 - GPS
-- System tools
-  - WiFi - configure DigiPi for a WiFi network
-  - SysLog
-  - Audio - set audio levels
-  - Bluetooth
-  - Shell - access the Linux shell command line while in a browser window
-  - Screen - mimics the LCD screen within the browser window
-  - SysInfo
+# System tools
+- WiFi - configure DigiPi for a WiFi network
+- SysLog
+- Audio - set audio levels
+- Bluetooth
+- Shell - access the Linux shell command line while in a browser window
+- Screen - mimics the LCD screen within the browser window
+- SysInfo
