@@ -35,15 +35,15 @@ I've also noticed it tends to happen less frequently on UHF than vhf
 
 ## DigiPi Hat
 
-[DigiPi Hat](https://elekitsorparts.com/product/new-digipi-hat-ham-radio-digi-modes-aprs-ft8-ft4-winlink-from-raspberry-pi-km6lyw-digipi-image/)
+* [DigiPi Hat](https://elekitsorparts.com/product/new-digipi-hat-ham-radio-digi-modes-aprs-ft8-ft4-winlink-from-raspberry-pi-km6lyw-digipi-image/)
 
 ## FE-PI hat
 
-[fe-pi audio sound card](https://wb7fhc.com/fe-pi.html)
+* [fe-pi audio sound card](https://wb7fhc.com/fe-pi.html)
 
 ## Nexus DR-X
 
-[Nexus DR-X](https://wb7fhc.com/intro.html)
+* [Nexus DR-X](https://wb7fhc.com/intro.html)
 
-## SignalLink
-[text](url)
+## SignalLink USB
+* [SignalLink USB](https://tigertronics.com/slusbmain.htm)
