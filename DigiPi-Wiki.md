@@ -48,7 +48,7 @@ Radio Interface: DigiRig Mobile
 
 # Usage
 
-You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open.
+You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open. See [this page](https://github.com/craigerl/digipi/wiki/DigiPi-Apps) for details on the apps.
 <img src="https://craiger.org/digipi/index.phone.screenshot.2.png" height="500" alt="screenshot">  
 
 
