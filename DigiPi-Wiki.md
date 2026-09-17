@@ -133,6 +133,7 @@ The following combinations and settings have been reported as successful by Digi
 
 ## Yaesu FTM-3100R and DigiRig Mobile
 * Scott/KE8SAU suggests the following...
+* Digirig cable for Yaesu 6-pin mic cable fronts and speaker port backs
 * **Radio**: Turn the FTM-3100R speaker volume to 75% (3 o'clock)
 * **Alsamixer**: From DigiPi's main menu, select `Audio` to bring up Alsamixer. Hit `F5`, set speaker to -4db, mic to -20db, capture to -9db, 00 AGC.  Exit to the main DigiPi menu then click `Save Configuration`
 
@@ -165,7 +166,7 @@ Save the file. (3060 is the Hamlib radio profile number for IC-7000, CAT is used
 * If those tests work, you have properly configured rigctld
 
 ## Icom IC-7300
-Has a built-in USB sound card.  IC-7300 Data Mod must be set to USB, not Accessory
+Has a built-in USB sound card. Use a quality USB cable with ferrite beads. IC-7300 Data Mod must be set to USB, not Accessory. In direwolf, I believe PTT has to be set to RIG rig 3073
 
 ## Yaesu FT-817
 * Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
