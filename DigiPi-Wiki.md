@@ -164,6 +164,9 @@ Save the file. (3060 is the Hamlib radio profile number for IC-7000, CAT is used
     * q exit
 * If those tests work, you have properly configured rigctld
 
+## Icom IC-7300
+Has a built-in USB sound card.  IC-7300 Data Mod must be set to USB, not Accessory
+
 ## Yaesu FT-817
 * Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
 * Edit /etc/systemd/system/rigctld.service
