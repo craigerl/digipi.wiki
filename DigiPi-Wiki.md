@@ -68,15 +68,31 @@ Newer versions of DigiPi allow you to select a service to automatically start at
 * Adjust Audio levels for your Radio and Interface. See the DigiPi Audio menu item.
 * If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
 
+### WSJT-X
 WSJT-X adi logs are now available for download at http://digipi/logs/
 
 You can also copy them over using scp/sftp, Filezilla, for example,
 
  `scp pi@10.XX.XX.XX:~/.local/share/WSJT-X/wsjtx_log.adi “C:\Users\NAME\Desktop`
 
-Also, the main user doc for Direwolf (software modem/TNC) is at -> https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf
+### Direwolf
+
+Also, the main user doc for Direwolf (software modem/TNC) is at -> https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf  
+
+* Go into Shell, you can manually stop direwolf and restart it in calibrate mode.  
+`sudo killall direwolf`  
+
+To start Direwolf in calibrate mode, add the -c flag to your usual startup command.  
+`direwolf -c`  
+
+* What is Calibrate Mode?
+  * Audio Check: It plays a continuous tone or toggles tones.
+  * Level Setting: It helps you adjust your radio's volume and input levels.
+  * No Decoding: Direwolf will not decode normal packets while this mode is active.
 
 ***
+
+### Read-only Filesystem 
 
 If you need to edit something on the file system, you must use the following command:
 
@@ -84,7 +100,7 @@ If you need to edit something on the file system, you must use the following com
 
 Rebooting the Pi will return the file system to read-only.  The `sudo remount` command changes the SD drive from Read-Only to Read-Write.  When you need to make a change to a file, this command will need to be entered first.  Make sure after all changes have been made to reboot or shutdown the pi via the shutdown buttons and not just pull the plug, there is a possibility of drive corruption if the pi isnt shutdown correctly.  There is no risk of this when in read-only mode, which is default on reboot.
 
-## Make Hotspot use 5G instead of 2.4Ghz Wifi
+### Make Hotspot use 5G instead of 2.4Ghz Wifi
 
 Note: Pi Zero2W does not have 5G hardware, so this is for 3A+, 3B+, 4B, 5, etc.
 
