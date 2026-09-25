@@ -56,9 +56,14 @@ To access the Linux software, You use the Shell on the DigiPi menu or you can ss
 * webchat.sh
 * wsjtx.sh
 ### Python code
-* digibanner.py  
-* digibuttons.py  
-* direwatch.py  
-* ILI9486.py   
-* MHS35.py  
-* temp.py
+* digibanner.py  - This will display a splash screen on the LCD screen
+`Usage:`
+`    digibanner.py --big="big text on top" --small="small text under that"  --tiny="tiny text at bottom" --graphic="icon.png" --display="st7789"`
+* digibuttons.py - start/stop tnc and digipeater with gpio buttons
+* direwatch.py - shows the latest info from the direwolf log file on the display screen
+`Usage:`
+  `  direwatch.py --log="/run/direwolf.log" --fontsize="30" --title_text="DigiPi"  -o`
+  `  (-o option displays one station at a time, full screen)`
+* ILI9486.py - support for ILI9486 RPi Displays
+* MHS35.py - support for MHS-3.5inch RPi Display
+* temp.py - display DigiPi Tracker temperature
