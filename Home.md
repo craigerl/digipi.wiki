@@ -20,14 +20,9 @@ required to use DigiPi, please lookup a local Ham Radio club and get licensed to
 There are two different DigiPi builds.  A USB-connected build (type A), and
 a PTT-circuit build (type B).
 
+## Type A 
 [Radio's with USB ports](http://digipi.org/riglist.txt) (ic7300, yaesu991, ic705, Xiegu  etc) are type A,
 Just get a Raspberry Pi and a USB cable.
-
-If your radio doesn't have a USB port (Yaesu FTM400/300/200, dual band rigs,
-Baofeng, HT's, Retevis, etc) are type B.  You'll need a radio interface adapter
-board for push-to-talk, audio in, audio out and ground.  You'll need to procure
-or fabricate a cable for your particular rig which includes these four wires.
-DigiRig sells prefabricated cables which can be used with TRRS jacks.
 
 ### DigiPi Type A Bill of Materials (USB-connected/hamlib radios)
 
@@ -36,6 +31,15 @@ Watch http://rpilocator.com/ during the global supply chain crisis and chip shor
 Single-core Pi's like the Zero, 3A, 2B are unsupported (3B+, 3A+, Pi4, Pi5 and Zero2W are fine)
 
 USB cable that fits your Pi and radio.  A Zero2W will also require a USB adapter/cable [Amazon $2](https://www.amazon.com/Ksmile%C2%AE-Female-Adapter-SamSung-tablets/dp/B01C6032G0)
+
+
+## Type B
+If your radio doesn't have a USB port (Yaesu FTM400/300/200, dual band rigs,
+Baofeng, HT's, Retevis, etc) are type B.  You'll need a radio interface adapter
+board for push-to-talk, audio in, audio out and ground.  You'll need to procure
+or fabricate a cable for your particular rig which includes these four wires.
+DigiRig sells prefabricated cables which can be used with TRRS jacks.
+
 
 ### DigiPi Type B Bill of Materials (dual-band rigs with speaker, mic and ptt)
 
@@ -51,7 +55,7 @@ Single-core Pi's like the Zero, 3A, 2B are unsupported (3B+, 3A+, Pi4, Pi5 and Z
 * DigiRig Mobile (not Lite) with proper cable [digirig.net](https://digirig.net/store/)
 * Fe-Pi Audio Z v2  [x] 1 Fe-Pi Sound Card without kit [WB7FHC](https://www.wb7fhc.com/order-nexus-now.html)  ($34) with [N7EBB RIB](http://n7ebb.org/) ($25) and GPIO stacking header [Adafruit](https://www.adafruit.com/product/2223)(best)  [Amazon](https://www.amazon.com/Geekworm-Stacking-Raspberry-Specifications-Extender/dp/B0827THC7R/ref=sr_1_2?dchild=1&keywords=pi+zero+stacking+header&qid=1629238427&sr=8-2)  ($3)
 
-**_This is necessary! [Ferrite Bead](https://amazon.com/gp/product/B07CWCSNW9) around all the wires between the radio and the audio board  ()_**
+**_This is necessary for all cables! [Ferrite Bead](https://amazon.com/gp/product/B07CWCSNW9) around all the wires between the radio and the audio board  ()_**
 
 
 ### Optional displays for either build
