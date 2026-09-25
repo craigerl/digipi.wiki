@@ -38,6 +38,32 @@ This page is intended to collect documentation on the various apps that are incl
 - Screen - mimics the LCD screen within the browser window
 - SysInfo
 
+# Pre configured software on DigiPi Rapberry Pi SD card image:
+*  APRSd WebChat Server
+*  Direwolf sound modem and TNC
+*  Direwatch display driver, GPIO TFT, HDMI, and mipi/DSI displays
+*  Direwolf Dashboard tactical map
+*  LinuxRMS Winlink server
+*  Pat web-based winlik email client
+*  Web-based mangement interface
+*  Bluetooth rfcomm serial port
+*  Wifi autohotspot 
+*  AX.25 Networking, IP, ax25d services
+*  Virtual display driver to use interactive apps via web-browser/wifi/phone
+*  WSJTX FT8
+*  JS8Call Improved
+*  FLDigi 
+*  qSSTV
+*  Hamlib support, including newest rigs, FTX-1, 7300mkII
+*  Linux Node service, netrom, bulletin board, Infocom games
+*  Audio driver and mixer settings for audio hats
+*  MERCURY modem WinLink OFDM(VARAHF-like) E-Mail transport - Experimental
+*  ARDOP modem WinLink E-Mail transpot
+*  Rig Control (rigctld) for CAT/audio on USB-connected radios
+*  Web-based wifi setup, log viewers, 
+*  AX.25 utilities, axcall, LinPac
+*  Web-based ssh command prompt
+*  BT-Hub Bluetooth pairing/phone management web interface
 
 # Info on app from [Digirig web page](https://craiger.org/digipi/)
 ## APRS WebChat interface
