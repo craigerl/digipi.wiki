@@ -37,3 +37,51 @@ This page is intended to collect documentation on the various apps that are incl
 - Shell - access the Linux shell command line while in a browser window
 - Screen - mimics the LCD screen within the browser window
 - SysInfo
+
+
+# Info on app from [Digirig web page](https://craiger.org/digipi/)
+## APRS WebChat interface
+  Send instant messages over the APRS packet network via your web browser
+
+## APRS Packet Radio Network digipeater
+  Repeat packets heard on 144.390 and 144.800(europe)
+
+## APRS Packet Radio network IGate
+  Bridge APRS Network to the Internet for email, sms, and other online services
+
+## APRS Map/Dashboard
+  Real-time animated tactical map of local APRS objects and traffic
+
+## Winlink email server
+  Listen for Winlink radio clients requesting to send/recieve email
+
+## Winlink email client
+  Pat, web-based inbox/outbox email interface
+  MERCURY modem WinLink OFDM(VARAHF-like) E-Mail transport - Experimental
+  ARDOP modem WinLink transport - world-wide E-Mmail.
+  Woad Winlink Android app connects to DigiPi via wireless TNC/KISS interface
+
+## WSJTX FT8 
+  Ultra low signal-to-noise ratio contacts via web-browser/wifi/phone
+
+## JS8 Call Improved  
+  Ultra low signal-to-noise ratio keyboard-to-keyboard via web-browser/wifi/phone
+
+## FLDigi
+   CW, PSK31, RTTY, Contessa, FSQ, Hell, IFKP, MFSK MT63, Olivia, PSK
+   QPSK, 8PSK, PSKR, THOR, Throb, WeatherFax
+
+## Slow Scan TV 
+  Send/receive images via web-browser/wifi/phone
+
+## AX.25 Networking
+  Radio connected network protocol used for winlink/node services
+  IP tunnel, with actual address on the internet (44.* for amateur radio)
+  
+## Node Services
+  Run your own bulletin board, or messaging service      
+  Connect to other nodes, via intermediate nodes
+
+## Bluetooth Pairing
+  Web-based bluetooth pairing for phone/tablet      
+  Use with aprsdroid, radiomail, woad, serial-over-bluetooth TNC
