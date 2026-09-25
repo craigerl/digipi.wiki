@@ -11,10 +11,10 @@ channel and is available to [Patrons of the channel](https://patreon.com/KM6LYW)
 required to use DigiPi, please lookup a local Ham Radio club and get licensed today!
 
 # What you need
-* a radio
+* a ham radio
 * a Raspberry Pi micro computer   (Pi Zero 2 Wireless, Pi3, Pi4, Pi5)
-* A USB cable for radios which support cat/rig control and audio over USB OR an interface -- to connect to radio to the Raspberry Pi [Radio Interface Hardware](https://github.com/craigerl/digipi/wiki/Radio-Interface-Hardware)
-* an optional GPS receiver
+* A USB cable for radios which support cat/rig control and audio over USB OR an interface -- to connect to radio to the Raspberry Pi 
+* an optional USB GPS receiver
 * an optional LCD display
 
 There are two different DigiPi builds.  A USB-connected build (type A), and
@@ -47,7 +47,7 @@ A Raspberry Pi, ideally a Pi 3A+ or better [Adafruit](https://www.adafruit.com/p
 Watch http://rpilocator.com/ during the global supply chain crisis and chip shortage.
 Single-core Pi's like the Zero, 3A, 2B are unsupported (3B+, 3A+, Pi4, Pi5 and Zero2W are fine)
 
-#### Radio Interface board, one of: 
+#### Radio Interface board, one of: [Radio Interface Hardware](https://github.com/craigerl/digipi/wiki/Radio-Interface-Hardware)
  
 * AIOC "All in One Cable" for Baofeng/Kenwood two-prong rigs [temporarilyoffline.com](https://temporarilyoffline.com/DIGIPI), [na6d.com](https://na6d.com/products/aioc-ham-radio-all-in-one-cable) $25
 * Masters Communications DRA-Pi-Zero [masterscommunications.com](https://www.masterscommunications.com/products/radio-adapter/dra/drapizero.html) $75
