@@ -67,6 +67,7 @@ Very detailed info: [Setting Your TNC's Audio Drive Level](https://www.febo.com/
 
 # Accessing internal info
 
+* Detailed info on DigiPi Internals is on the [DigiPi Internals page](https://github.com/craigerl/digipi/wiki/DigiPi-Internals)
 * Local login is user: pi password: raspberry - change this after rebooting and updating the OS. You can get to this via ssh from any device on your local WiFi net or the DigiPi Shell menu item.
 * "sudo remount" to make the file system writable
 * Be careful installing big additional packages without first expanding the file system using the instructions at https://github.com/KD9YQK/digipi_plus/blob/main/extend_filesystem.md
