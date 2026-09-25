@@ -1,7 +1,7 @@
 Info about hardware to connect a DigiPi to a radio
 
 ## Digirig
-There are two Digirig models: [Digirig Mobile]((https://digirig.net/product/digirig-mobile/) ) and [Digirig Lite](https://digirig.net/product/digirig-lite/). Mobile includes CAT control for rigs that can be remote controlled. Lite is for rigs without CAT, it just provides the audio interface and PTT.
+There are two Digirig models: [Digirig Mobile]((https://digirig.net/product/digirig-mobile/) ) and [Digirig Lite](https://digirig.net/product/digirig-lite/). Mobile includes CAT control for rigs that can be remote controlled. Lite is for rigs without CAT, it just provides the audio interface and PTT.   Note that the "lite" version isn't specifically supported on Raspberry Pi, possibly due to power concerns.  Get the "mobile" to be sure.
 
 * [Budget HT article](https://digirig.net/vhf-uhf-digital-modes-with-budget-hts/)
 
