@@ -21,13 +21,23 @@ And Balena Etcher here:
 
 After you have written the DigiPi image file to the card, insert it into the Raspberry Pi and power it up.
 
+## Connecting to the DigiPi
+
+Attach the LCD display to the RaspberryPi if you have one.
+
+Plug in your USB radio/USB interface hardware to a USB port on the DigiPi.
+
+Plug a USB power supply into the Raspberry Pi to power it up. Wait a minute for it to boot up.
+
+The device becomes a hotspot.  You may need to connect your computer/phone/tablet to the hotspot at http://10.0.0.5/  instead of your normal home WiFi Access point/router. If you're in the field, obviously, this will be its address.
+Later you can configure it to join a local WiFi LAN.
+
 ## Initialization Checklist Template
 
-Create your own to speed up upgrades and re-installations!
-
-* When it boots the first time, PtP WiFi network SSID is 'DigiPi' with passphrase: abcdefghij
+* When it boots the first time, its WiFi network SSID is 'DigiPi' with passphrase: abcdefghij  
+Connect a computer/phone to that network so you can do the initial configuration.
 * Browse to 10.0.0.5.  Note that digipi.local may also work, but the raw IP address is reliable.
-* Go to the WiFi Setup screen and connect it to home network (entering home network SSID and password) to make the next steps easier
+* Go to the WiFi Setup screen and connect it to your home network (entering home network SSID and password) to make the next steps easier...
 ```
 ============================
 DigiPi Initialization Screen
