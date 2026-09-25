@@ -32,7 +32,7 @@ The DigiPi has a read-only filesystem. Log files, config files and such are stor
 ### config files
 * localize.env - info you enterred in the Initialize form
 
-  _Need to list config files for audio devices, CAT devices and PTT  _
+_Need to list config files for audio devices, CAT devices and PTT_
 
 ### Direwolf config files
 * /home/pi/direwolf.digipeater.conf
