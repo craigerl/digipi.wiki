@@ -7,10 +7,12 @@ This page is intended to collect documentation on the various apps that are incl
   - Use with xastir, yaac, woad, aprsdroid, and any open-standard KISS apps
   - PacketLog - Direwolf log of all packet traffic
 - APRS Packet Radio Network Digipeater
-  - Bridge APRS Network to the Internet
+  - Repeat packets heard on 144.390 and 144.800(europe)
   - For email, SMS, and other online services...
-  - Webchat - Send messages via APRS
-  - Map - Shows locations of APRS stations
+  - Webchat - Send instant messages over the APRS packet network via your web browser
+  - APRS Map/Dashboard - Real-time animated tactical map of local APRS objects and traffic
+- APRS Packet Radio network IGate
+  - Bridge APRS Network to the Internet for email, sms, and other online services
 - Winlink Server
   - Listen for Winlink radio clients requesting to send/recieve email
 - Winlink Client
@@ -24,16 +26,18 @@ This page is intended to collect documentation on the various apps that are incl
 - Node Services
   - Run your own Bulletin Board Service (BBS) or messaging service
   - Connect to other nodes via intermediate nodes
-- WSJTX - Communicate using FT8 digital text mode
-- SSTV - Slow Scan TV images
-- JS8Call - keyboard to keyboard chatting
-- FLDigi - Communicate using legacy HF digital modes, starting with CW, RTTY, PSK, etc, etc
-- GPS
+- WSJTX - Communicate using FT8 digital text mode. Ultra low signal-to-noise ratio contacts via web-browser/wifi/phone
+- SSTV - Slow Scan TV -  Send/receive images via web-browser/wifi/phone
+- JS8Call Improved - keyboard to keyboard chatting. Ultra low signal-to-noise ratio keyboard-to-keyboard via web-browser/wifi/phone
+- FLDigi - Communicate using legacy HF digital modes, starting with CW, PSK31, RTTY, Contessa, FSQ, Hell, IFKP, MFSK MT63, Olivia, PSK
+   QPSK, 8PSK, PSKR, THOR, Throb, WeatherFax
+- GPS - view detailed GPS info from satellites
 # System tools
 - WiFi - configure DigiPi for a WiFi network
 - SysLog
 - Audio - set audio levels
-- Bluetooth
+- Bluetooth Pairing - Web-based bluetooth pairing for phone/tablet.       
+  Use with aprsdroid, radiomail, woad, serial-over-bluetooth TNC
 - Shell - access the Linux shell command line while in a browser window
 - Screen - mimics the LCD screen within the browser window
 - SysInfo
@@ -64,50 +68,3 @@ This page is intended to collect documentation on the various apps that are incl
 *  AX.25 utilities, axcall, LinPac
 *  Web-based ssh command prompt
 *  BT-Hub Bluetooth pairing/phone management web interface
-
-# Info on app from [Digirig web page](https://craiger.org/digipi/)
-## APRS WebChat interface
-  Send instant messages over the APRS packet network via your web browser
-
-## APRS Packet Radio Network digipeater
-  Repeat packets heard on 144.390 and 144.800(europe)
-
-## APRS Packet Radio network IGate
-  Bridge APRS Network to the Internet for email, sms, and other online services
-
-## APRS Map/Dashboard
-  Real-time animated tactical map of local APRS objects and traffic
-
-## Winlink email server
-  Listen for Winlink radio clients requesting to send/recieve email
-
-## Winlink email client
-  Pat, web-based inbox/outbox email interface
-  MERCURY modem WinLink OFDM(VARAHF-like) E-Mail transport - Experimental
-  ARDOP modem WinLink transport - world-wide E-Mmail.
-  Woad Winlink Android app connects to DigiPi via wireless TNC/KISS interface
-
-## WSJTX FT8 
-  Ultra low signal-to-noise ratio contacts via web-browser/wifi/phone
-
-## JS8 Call Improved  
-  Ultra low signal-to-noise ratio keyboard-to-keyboard via web-browser/wifi/phone
-
-## FLDigi
-   CW, PSK31, RTTY, Contessa, FSQ, Hell, IFKP, MFSK MT63, Olivia, PSK
-   QPSK, 8PSK, PSKR, THOR, Throb, WeatherFax
-
-## Slow Scan TV 
-  Send/receive images via web-browser/wifi/phone
-
-## AX.25 Networking
-  Radio connected network protocol used for winlink/node services
-  IP tunnel, with actual address on the internet (44.* for amateur radio)
-  
-## Node Services
-  Run your own bulletin board, or messaging service      
-  Connect to other nodes, via intermediate nodes
-
-## Bluetooth Pairing
-  Web-based bluetooth pairing for phone/tablet      
-  Use with aprsdroid, radiomail, woad, serial-over-bluetooth TNC
