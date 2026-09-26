@@ -3,7 +3,7 @@
 
 Absolutely the best place to start! -> [https://digipi.org](https://digipi.org)
 
-# SDcard for Raspberry Pi
+# Making an SDcard for the Raspberry Pi
 
 Once you have the DigiPi Operating System image file downloaded, you need to create a bootable microSD card for your Raspberry Pi.  
 
@@ -19,13 +19,13 @@ And Balena Etcher here:
 
 [https://etcher-docs.balena.io/?&](https://etcher-docs.balena.io/?&)
 
-After you have written the DigiPi image file to the card, insert it into the Raspberry Pi and power it up.
+After you have written the DigiPi image file to the card, insert it into the Raspberry Pi.
 
 ## Connecting to the DigiPi
 
 Attach the LCD display to the RaspberryPi if you have one.
 
-Plug in your USB radio/USB interface hardware to a USB port on the DigiPi.
+Plug in your USB radio/USB interface hardware to a USB port on the Raspberry Pi.
 
 Plug in a USB GPS receiver if you have one.
 
