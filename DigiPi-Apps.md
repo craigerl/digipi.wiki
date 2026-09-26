@@ -33,14 +33,14 @@ This page is intended to collect documentation on the various apps that are incl
    QPSK, 8PSK, PSKR, THOR, Throb, WeatherFax
 - GPS - view detailed GPS info from satellites
 # System tools
-- WiFi - configure DigiPi for a WiFi network
-- SysLog
+- WiFi - configure DigiPi to connect to a local WiFi network
+- SysLog - detailed log of the DigiPi system activity
 - Audio - set audio levels
 - Bluetooth Pairing - Web-based bluetooth pairing for phone/tablet.       
   Use with aprsdroid, radiomail, woad, serial-over-bluetooth TNC
 - Shell - access the Linux shell command line while in a browser window
 - Screen - mimics the LCD screen within the browser window
-- SysInfo
+- SysInfo - display a page of basic information about your DigiPi
 
 # Pre configured software on DigiPi Rapberry Pi SD card image:
 *  APRSd WebChat Server
