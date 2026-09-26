@@ -47,3 +47,38 @@ I've also noticed it tends to happen less frequently on UHF than vhf
 
 ## SignalLink USB
 * [SignalLink USB](https://tigertronics.com/slusbmain.htm)
+
+### Power Distribution Analysis of a Raspberry Pi 3B and SignaLink USB Interface
+This summarizes observed power delivery issues while operating a Raspberry Pi 3B with a Tigertronics SignaLink USB interface. Note that this would also impact other versions of Raspberry Pi, with newer versions having greater impact due to higher power demands. Although a 5 V / 3 A power adapter was used, unstable operation was observed until power delivery was distributed across two separate power paths. The observations suggest that cable quality and voltage drop under load were significant contributing factors.
+
+TLDR; Use a high quality USB cable rated for the Pi in use.
+
+### 1. Raspberry Pi 3B Power Requirements
+The Raspberry Pi Foundation recommends a regulated 5 V / 2.5 A power supply for the Raspberry Pi 3B. In addition to powering the board itself, the supply must also support connected USB peripherals. The Raspberry Pi 3B can receive power through:
+
+The Micro-USB power connector
+The 5 V GPIO header pins
+The USB subsystem may provide up to approximately 1.2 A total to attached USB devices.
+
+### 2. SignaLink USB Power Requirements
+The Tigertronics SignaLink USB derives power directly from the Raspberry Pi USB connection. During transmit operations, additional interface circuitry becomes active, increasing total system load. The TNC is listed as max current draw of ~140ma on transmit, ~80ma nominal.
+https://tigertronics.com/slusbmain.htm
+
+### 3. Experimental Observations
+Initial testing used:
+
+One 5 V / 3 A USB power adapter
+One Micro-USB power cable
+Despite the adapter being properly rated, system instability was observed. The most likely cause was voltage drop caused by a low-quality or undersized USB cable unable to reliably carry the required current.
+
+Stable operation was eventually achieved by distributing the load across two separate power paths:
+
+One 5 V / 3 A supply connected to the Raspberry Pi Micro-USB input
+One 5 V / 2.5 A supply connected to the Raspberry Pi GPIO 5 V rail
+No direct electrical measurements were performed; therefore, these observations are operational findings rather than verified electrical measurements.
+
+### 4. Conclusions
+The primary observation from testing was that cable quality is critical. Even when using a correctly rated 3 A power adapter, thin or low-quality USB cables may introduce enough voltage drop to cause instability.
+
+Distributing the electrical load across two power input paths improved operational stability during testing. Additionally, using high-quality power cables rated appropriately for the expected current load is strongly recommended. The use of multi-path power via GPIO power injection bypasses several onboard protection components present on the normal power input path. Additional information and concerns here:
+https://www.tme.eu/en/news/library-articles/faq/page/76006/can-i-power-the-raspberry-pi-through-the-5v-pins-on-the-gpio-connector/
