@@ -198,6 +198,20 @@ Save the file. (3060 is the Hamlib radio profile number for IC-7000, CAT is used
 ## Icom IC-7300
 Has a built-in USB sound card. Use a quality USB cable with ferrite beads. IC-7300 Data Mod must be set to USB, not Accessory. In direwolf, I believe PTT has to be set to RIG rig 3073
 
+Although the initialization suggests a CI-V baudrate of 19200, it works better to set it to 115200, as this is the default rate for most of the software packages.
+
+qSSTV will work adequately if (in Options/Configuration/CAT) Hamlib is enabled, and the radio chosen is **2 Hamlib,NET rigctl**, with the appropriate USB address (usually ttyUSB0). PTT control via CAT (data port).  Add some frequencies in and you are up and away.  Probably works for other rigs too.
+
+Another useful trick is to edit the shell files to add a rigctl line to setup for APRS. e.g. in direwolf.tnc300b.sh
+
+_rigctl -m 3073 -r /dev/ttyUSB0 M USB -1 F 10147600_
+
+just before direwolf runs.  Also works to setup VHF APRS on the IC-7000 in direwolf.tnc.sh to set FM, repeater tone and offsets off. e.g.
+
+_rigctl -r /dev/ttyUSB0 -m 3060 F 145175000 M FM 0 R 0 U TONE 0_
+
+
+
 ## Yaesu FT-817
 * Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
 * Edit /etc/systemd/system/rigctld.service
