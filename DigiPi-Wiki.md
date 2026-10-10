@@ -3,7 +3,9 @@
 
 Absolutely the best place to start! -> [https://digipi.org](https://digipi.org)
 
-# Making an SDcard for the Raspberry Pi
+# Making an SDcard for the Raspberry Pi 
+
+The latest DigiPi image file is on Patreon [https://www.patreon.com/cw/KM6LYW](https://www.patreon.com/cw/KM6LYW)
 
 Once you have the DigiPi Operating System image file downloaded, you need to create a bootable microSD card for your Raspberry Pi.  
 
