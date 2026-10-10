@@ -5,13 +5,13 @@ Absolutely the best place to start! -> [https://digipi.org](https://digipi.org)
 
 # Making an SDcard for the Raspberry Pi 
 
-The latest DigiPi image file is on Patreon [https://www.patreon.com/cw/KM6LYW](https://www.patreon.com/cw/KM6LYW)
+The latest DigiPi OS image file is on Patreon at [https://www.patreon.com/cw/KM6LYW](https://www.patreon.com/cw/KM6LYW)
 
 Once you have the DigiPi Operating System image file downloaded, you need to create a bootable microSD card for your Raspberry Pi.  
 
-The OS image is small, so large SD cards are not needed. 16GB cards are inexpensive, and DigiPi is designed to reduce the writes to the microSD card to extend the life of the card.
+The OS image is 2GB, so large SD cards are not needed. 16GB cards are inexpensive, and DigiPi is designed to reduce the writes to the microSD card to extend the life of the card.
 
-You can use the Raspberry Pi Imager or Balena Etcher for this.
+You can use the Raspberry Pi Imager or Balena Etcher app for this.
 
 You can find the Raspberry Pi Imager here:
 
@@ -33,7 +33,7 @@ After you have written the DigiPi image file to the card, insert it into the Ras
 
 1. Plug a USB power supply into the Raspberry Pi to power it up. Wait a minute for it to boot up.
 
-Once the device boots, the pi will become a hotspot.  You will need to connect your computer/phone/tablet to the hotspot by choosing digipi in your wifi list (password is abcdefghij) and then you will be able to access the main digip page at http://10.0.0.5/  instead of your normal home WiFi Access point/router. If you're in the field, obviously, this will be its address.
+Once the device boots, the pi will become a hotspot.  You will need to connect your computer/phone/tablet to the hotspot by choosing digipi in your WiFi list (password is abcdefghij) and then you will be able to access the main Digipi webpage at http://10.0.0.5/  instead of your normal home WiFi Access point/router. If you're in the field, obviously, this will be its address.
 Later you can configure it to join a local WiFi LAN.
 
 ## Initialization Checklist Template
@@ -47,8 +47,8 @@ Connect a computer/phone to that network so you can do the initial configuration
 DigiPi Initialization Screen
 ============================
 Callsign: {yours}
-Winlink Password: {yours}
-APRS Password: {yours}
+Winlink Password: {yours} (You need a Winlink account where your callsign is the username to use WinLink)
+APRS Password: {yours} (this is a hash of your Callsign, so it's no secret - there are webpages to calculate this)
 Grid Square: {yours}
 Lattitude: {yours}
 Longitude: {yours}
@@ -62,15 +62,16 @@ Radio Interface: DigiRig Mobile
 
 # Usage
 
-You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open. See [this page](https://github.com/craigerl/digipi/wiki/DigiPi-Apps) for details on the apps.
+Use your browser to do everything on the DigiPi. You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open. See [this page](https://github.com/craigerl/digipi/wiki/DigiPi-Apps) for details on the apps.
 <img src="https://craiger.org/digipi/index.phone.screenshot.2.png" height="500" alt="screenshot">  
-
 
 # Fun facts and hacks
 
+The screen on the DigiPi shows what's happening in the DigiPi, but the screen cannot be used to control anything.
+
 ## Make DigiPi Services Start at Boot
 
-Newer versions of DigiPi allow you to select a service to automatically start at boot. On older versions, `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
+Newer versions of DigiPi allow you to select a service to automatically start at boot. On older versions, from a shell do: `sudo remount` then edit `/etc/systemd/system/digipi-boot.service` to taste.
 
 ## Understanding TNC audio
 
