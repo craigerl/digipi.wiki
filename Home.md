@@ -14,6 +14,7 @@ required to use DigiPi, please lookup a local Ham Radio club and get licensed to
 * a ham radio
 * a Raspberry Pi micro computer   (Pi Zero 2 Wireless, Pi3, Pi4, Pi5)
 * A USB cable for radios which support cat/rig control and audio over USB OR an interface -- to connect to radio to the Raspberry Pi 
+* The latest DigiPi image file burned onto a microSDcard [https://www.patreon.com/cw/KM6LYW](https://www.patreon.com/cw/KM6LYW)
 * an optional USB GPS receiver
 * an optional LCD display
 
