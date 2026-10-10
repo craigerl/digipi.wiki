@@ -25,13 +25,13 @@ After you have written the DigiPi image file to the card, insert it into the Ras
 
 ## Connecting to the DigiPi
 
-Attach the LCD display to the RaspberryPi if you have one.
+1. Attach the LCD display to the RaspberryPi if you have one.
 
-Plug in your USB radio/USB interface hardware to a USB port on the Raspberry Pi.
+1. Plug in your USB radio/USB interface hardware to a USB port on the Raspberry Pi.
 
-Plug in a USB GPS receiver if you have one.
+1. Plug in a USB GPS receiver if you have one.
 
-Plug a USB power supply into the Raspberry Pi to power it up. Wait a minute for it to boot up.
+1. Plug a USB power supply into the Raspberry Pi to power it up. Wait a minute for it to boot up.
 
 Once the device boots, the pi will become a hotspot.  You will need to connect your computer/phone/tablet to the hotspot by choosing digipi in your wifi list (password is abcdefghij) and then you will be able to access the main digip page at http://10.0.0.5/  instead of your normal home WiFi Access point/router. If you're in the field, obviously, this will be its address.
 Later you can configure it to join a local WiFi LAN.
