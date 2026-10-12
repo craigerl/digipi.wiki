@@ -83,3 +83,9 @@ _Need to list config files for audio devices, CAT devices and PTT_
 * temp.py - display DigiPi Tracker temperature
 
 * direwolf_dashboard - A lightweight, web-based live display of [Direwolf](https://github.com/wb2osz/direwolf) TNC activity. Designed to run on a **Raspberry Pi Zero 2W** — shows a live map of APRS stations and a scrolling packet log in your browser.
+
+
+## Inintialization
+When you first run DigiPi, a form is presented for you to enter customization data shuch as your callsign, rig, interface, etc.
+
+[This page](https://github.com/craigerl/digipi/wiki/DigiPi-Initialization-process) gives details on how the initialization works
