@@ -7,9 +7,9 @@ There are two Digirig models: [Digirig Mobile]((https://digirig.net/product/digi
 
 ## AIOC
 
-"All In One Cable" is a misnomer - it's not a cable, its a soundcard interface that can control PTT. It requiers a USB cable.
+"All In One Cable" is a misnomer - it's not a cable, its a soundcard interface that can control PTT. It requires a USB cable.
 
-AIOC shows up as two device classes: an audio interface and a serial port. The serial port is used to control the PTT (Push To Talk).   
+An AIOC shows up as two device classes: an audio interface and a serial port. The serial port is used to control the PTT (Push To Talk).   
 PTT method DTR Port  /dev/ttyACMO
 
 [AIOC details are on Github](https://github.com/skuep/AIOC)
