@@ -7,6 +7,8 @@ There are two Digirig models: [Digirig Mobile]((https://digirig.net/product/digi
 
 ## AIOC
 
+<img src="https://g1lro.uk/wp-content/uploads/2023/09/aioc-1.png" width="300">
+
 "All In One Cable" is a misnomer - it's not a cable, its a soundcard interface that can control PTT. It requires a USB cable.
 
 An AIOC shows up as two device classes: an audio interface and a serial port. The serial port is used to control the PTT (Push To Talk).   
@@ -26,7 +28,7 @@ Try volume on the radio at almost max, then head into the Audio settings (alsami
 Hit F5, set AIOC Audio In to 70, AIOC Audio In 1 to 70, AIOC Audio Out Volume to 84 and AIOC Audio Out Volume 1 to 84, then "Save Configuration" on the main screen or `sudo alsactrl store` if you are in Shell.
 
 #### Kenwood (Baofeng) Accessory Jack
-![alt](https://cdn.discordapp.com/attachments/911719493951164467/1495261040760459314/BMmRJ.png?ex=6aad551c&is=6aac039c&hm=b783e54e04f14b0b79263e460f480b6298ef655d8c7ea31452cd17b7ae97f984&)
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjyiFEJh1d8uxKlNEgkHeGi8oKT-hF7hlpsrKK1J7Lxgf06fJxfw56UNH2cfldG5ddj6qqO2jsjlTCUPZGDv6FASsnenCjB_qxagmPsLwoFsl2D_Z2x2O8L1VB1bzrLO6JFLk_8rmKW5ntl/s1600/China+PTT+pinout_uv5.jpg)" width="300">
 
 The AIOC thingies are super sensitive to RF.  The issue is that most HTs use your body as the counterpoise through the frame.  Unfortunately the AIOC couples far better even if you are holding the HT since it is directly grounded to the frame.  Good antenna and lower power tends to help but it's still kind of hit or miss for me and since the whole thing plugs directly into the radio there's no way to get ferrites between the radio and the STM32 chip.  It does help to put ferrites on the USB cable and use one with a right angle connector to prevent induced current in the USB line (i.e. don't have it parallel to the antenna) but the real issue for me seems to be the combination of a quarter wave whip and no counter.  I can take the same setup that is latching the PTT, throw about a dozen ferrites on the USB cable and make no difference.  Then just unhook the whip and hook it to a roll up J-pole antenna with some coax and it works great.  Some people have made little extensions to go between the AIOC and the radio so they could choke it there and seem to have good luck too but I haven't tried that.
 I've also noticed it tends to happen less frequently on UHF than VHF
