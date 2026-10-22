@@ -213,13 +213,6 @@ just before direwolf runs.  Also works to setup VHF APRS on the IC-7000 in direw
 
 `rigctl -r /dev/ttyUSB0 -m 3060 F 145175000 M FM 0 R 0 U TONE 0`
 
-
-
-## Yaesu FT-817
-* Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
-* Edit /etc/systemd/system/rigctld.service
-* ExecStart=/usr/bin/rigctld -m 1020 -r /dev/ttyUSB0 -s 38400 -P RTS
-
 ## Xiego G90 and DigiRig Mobile
 * Bob/KD9YQK suggests the following...
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select your serial card. Baud is 19200. Select 1 stop bit.  Uncheck Echo, RTS/DTS, and the 2 12v boxes.  2 retries, 2 timeout, 2 CMDs, 200 poll, 0 byte interval. On the PTT Tab, Select CAT, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
@@ -257,6 +250,11 @@ Here's a great video that more fully explains the process: https://www.youtube.c
 * **WSJT-X/JS8Call/flrig**: On the Transceiver tab, select FT-817 or 818 and your serial card. Baud must match the radio (38400 if you follow KM1NDY's guide). Select Default stop bit, Default handshake.  On the PTT Tab, Select RTS, Data/Pkt, and Fake it.  If you use flrig, then in js8call, wsjtx, qsstv, etc. select FLrig as the rig
 * **Direwolf**: Use this to override PTT control in your direwolf.*.conf files: `PTT RIG 1020 {your serial port}`
 * Minitechnicus shares that the FT-857/FT-817 also works like a charm with DRA HAT. You need a cable (mini DIN 6) and everything works out of the box. Initialize will add the HAT automatically where you need. Bonus: the same cable and DRA HAT will work w/o any configuration change with Kenwood TM-V71/ICOM 208H/Alinco 135.
+
+## Yaesu FT-817 alternative info
+* Using a DigiRig Mobile, unable to change frequencies in Pat nor use qSSTV.  This rig uses serial RTS for PTT which DigiPi uses, but it also does hamlib/cat commands on the serial port.
+* Edit /etc/systemd/system/rigctld.service
+* ExecStart=/usr/bin/rigctld -m 1020 -r /dev/ttyUSB0 -s 38400 -P RTS
 
 ## General HT aka Handy-Talkie Tips
 * HT operation with DigiPi isn't optimal, but can be made to work with adjusted expectations
