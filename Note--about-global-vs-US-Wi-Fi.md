@@ -26,6 +26,8 @@ Expected: `country US: DFS-FCC`.
 
 - **How quickly the Pi finds networks.** On passive-scan channels the radio has to wait to hear a router's beacon instead of asking for it, so finding and joining networks can be slower.
 
+Once this change is made on the users I Phone or table using a browser with http://digipi.local should give access to the normal Digipi menus and commands. 
+
 
 
 
