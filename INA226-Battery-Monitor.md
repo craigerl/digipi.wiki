@@ -1,6 +1,6 @@
 # Adding an INA226 Battery Monitor to a Raspberry Pi 3B+
 
-*Scott Sheppard, KJ4ZZB — November 2026*
+*Scott Sheppard, KJ4ZZB — Version 1.0 — November 2026*
 
 This guide adds battery monitoring to a Raspberry Pi 3B+ that runs from a 12 V LiFePO4 battery. When you are done, the Pi will:
 
@@ -26,7 +26,7 @@ It works on any Raspberry Pi OS install, including DigiPi. Notes specific to Dig
 | Hook-up wire, 16 AWG | For the battery and load wiring |
 | Crimp ferrules or ring terminals | Strongly recommended for screw terminals (see the rules) |
 
-**Software:** `battery_monitor.py` (version 1.6 or later) and, optionally, `aprs-send-telemetry.py` (version 1.3 or later).
+**Software:** `battery_monitor.py` (version 1.6 or later) and, optionally, `aprs-send-telemetry.py` (version 1.3 or later). Both are in the [ina226 folder](https://github.com/sonoaltercocker/Scott-weewx-aprs/tree/main/ina226) of the Scott-weewx-aprs repository on GitHub.
 
 ---
 
@@ -42,7 +42,7 @@ You'll need:
 
 **1. Turn on SSH on the Pi** (skip this if you can already connect):
 
-- **Raspberry Pi OS:** on the Pi, run `sudo raspi-config`, then choose **Interface Options → SSH → Yes**. Or, when writing the SD card with **Raspberry Pi Imager**, open **Edit settings → Services** and tick **Enable SSH**.
+- **Raspberry Pi OS:** on the Pi, run `sudo raspi-config`, then choose **Interface Options → SSH → Yes**. Or, when writing the SD card with **Raspberry Pi Imager**, turn on **SSH** in its OS customisation settings.
 - **DigiPi:** SSH is normally already on.
 
 **2. Find the Pi's address.** On the Pi, `hostname -I` shows it (for example `192.168.1.224`). It's also in your router's list of connected devices. On many networks the name `digipi.local` (DigiPi) or `raspberrypi.local` (Raspberry Pi OS) works in place of the IP address.
@@ -222,8 +222,7 @@ For several Pis, add one `Host` block for each, with a different name and IP add
 
 ## Step 2 — Power wiring
 
-<img width="1360" height="1200" alt="ina226-power-wiring" src="https://github.com/user-attachments/assets/c4f79644-5dc0-425b-9ccb-005f7f5e2971" />
-
+![INA226 power wiring](images/ina226-power-wiring.png)
 
 | INA226 terminal | Connects to |
 |---|---|
@@ -244,8 +243,7 @@ The INA226 module used in this guide is the *INA226 Voltage Current Monitor 0–
 
 The INA226 goes on a second, software I2C bus (**bus 3**) on **pins 17, 16, 18 and 20**. This leaves the Pi's standard I2C pins (3 and 5) and header pins 1–9 free for an optional **real-time clock (RTC) module**, which plugs onto those pins. Use this wiring whether or not you fit an RTC. Installing the RTC will be covered in a future wiki article.
 
-<img width="1360" height="1000" alt="ina226-pi-header" src="https://github.com/user-attachments/assets/54cc9ea7-fa24-4097-b8ea-960a9d6c10d6" />
-
+![INA226 to Raspberry Pi header](images/ina226-pi-header.png)
 
 | INA226 pin | Pi pin | Function |
 |---|---|---|
@@ -261,9 +259,17 @@ Pins 16, 18 and 20 are in the outer row of the header (even numbers). Pin 17 is 
 
 ## Step 4 — Enable I2C and find the module
 
-**DigiPi:** run `sudo remount` first, before any step that installs or edits files. A reboot returns the filesystem to read-only.
+**DigiPi:** run `sudo remount` first, before any step that installs or edits files. A reboot returns the filesystem to read-only, so run it again after each reboot.
 
-First, make a backup copy of `config.txt`. A mistake in this file can stop the Pi from booting, and the backup lets you put it back:
+**Turn on I2C.** This loads the I2C driver that the tools and the program use:
+
+```bash
+sudo raspi-config
+```
+
+Choose **Interface Options → I2C → Yes**, then **Finish**. (**DigiPi:** I2C is normally already on.)
+
+Next, make a backup copy of `config.txt`. A mistake in this file can stop the Pi from booting, and the backup lets you put it back:
 
 ```bash
 sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.bak
@@ -289,7 +295,7 @@ sudo reboot
 
 If the Pi doesn't boot properly afterwards, put the SD card in another computer, open the small **bootfs** partition, and copy `config.txt.bak` over `config.txt`.
 
-After the reboot, install the tools and scan the bus:
+After the reboot (**DigiPi:** `sudo remount` again), install the tools and scan the bus:
 
 ```bash
 sudo apt install -y i2c-tools python3-smbus2
@@ -313,7 +319,15 @@ You should see **`40`**:
 
 ## Step 5 — Install the software
 
-Copy `battery_monitor.py` to the Pi's home folder. From the Mac or PC (see *Before you start*):
+Get `battery_monitor.py` into the Pi's home folder, using either method.
+
+**Option 1 — download it straight onto the Pi** (the Pi needs internet access):
+
+```bash
+wget -O /home/pi/battery_monitor.py https://raw.githubusercontent.com/sonoaltercocker/Scott-weewx-aprs/main/ina226/battery_monitor.py
+```
+
+**Option 2 — copy it from the Mac or PC** (see *Before you start*). First download it from the [ina226 folder](https://github.com/sonoaltercocker/Scott-weewx-aprs/tree/main/ina226), then:
 
 ```bash
 scp battery_monitor.py pi@<pi-address>:/home/pi/
@@ -392,7 +406,7 @@ Paste these lines, then save with **Ctrl-O**, **Enter**, **Ctrl-X**:
 ```ini
 [Unit]
 Description=Battery monitor
-After=multi-user.target
+After=local-fs.target
 
 [Service]
 User=pi
@@ -437,7 +451,7 @@ systemctl is-active battery          # should say: active
 
 **Automatic resync to 100%.** When the voltage is at or above `FULL_V` and the charge current has tapered below 0.5 A for 2 minutes, the battery is full, and the count is reset to 100%.
 
-**Safe shutdown.** If the battery is discharging and falls to 5% or 12.0 V for a full minute, the program saves its state and shuts the Pi down cleanly, before the battery's BMS cuts the power. Short dips while a radio transmits are ignored.
+**Safe shutdown.** If the battery is discharging and falls to 5% or 12.0 V for a full minute, the program saves its state and shuts the Pi down cleanly, before the battery's BMS cuts the power. Short dips while a radio transmits are ignored. The shutdown uses `sudo`, which works without a password for the `pi` user on Raspberry Pi OS and DigiPi.
 
 **Wiring-fault protection.** A reading below 9 V is treated as a wiring problem, not a flat battery, so a loose sense wire can't trigger a shutdown.
 
@@ -482,18 +496,29 @@ systemctl is-active battery          # should say: active
 | A5 | Net power | −70 to +83 W |
 | Bits | Charging · Low battery · Fault · Full | on/off |
 
-**1. Set your callsign and APRS-IS passcode** at the top of the script:
+**1. Download it onto the Pi** (or copy it over with `scp` as in Step 5, then `sudo mv` it into `/usr/local/bin/`):
+
+```bash
+sudo wget -O /usr/local/bin/aprs-send-telemetry.py https://raw.githubusercontent.com/sonoaltercocker/Scott-weewx-aprs/main/ina226/aprs-send-telemetry.py
+sudo chmod 755 /usr/local/bin/aprs-send-telemetry.py
+```
+
+**2. Set your callsign and APRS-IS passcode.** Open the script:
+
+```bash
+sudo nano /usr/local/bin/aprs-send-telemetry.py
+```
+
+Near the top you'll find `USER = None` and `PASS = None`. Replace `None` with your own values, in quotes, then save with **Ctrl-O**, **Enter**, **Ctrl-X**:
 
 ```python
 USER = "N0CALL-3"      # your callsign-SSID
 PASS = "12345"         # your APRS-IS passcode
 ```
 
-**2. Install it:**
+Then test it:
 
 ```bash
-sudo mv aprs-send-telemetry.py /usr/local/bin/
-sudo chmod 755 /usr/local/bin/aprs-send-telemetry.py
 aprs-send-telemetry.py --dry-run      # shows the packets, sends nothing
 aprs-send-telemetry.py --defs         # sends once, with channel names and units
 ```
@@ -506,7 +531,7 @@ printf '[Login]\nRemoveIPC=no\n' | sudo tee /etc/systemd/logind.conf.d/no-remove
 sudo systemctl restart systemd-logind
 ```
 
-**4. Schedule it** with `crontab -e`:
+**4. Schedule it** with `crontab -e` (**DigiPi:** `sudo remount` first, or the schedule is lost at the next reboot):
 
 ```
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
