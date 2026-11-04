@@ -1,4 +1,3 @@
-# Adding an INA226 Battery Monitor to a Raspberry Pi 3B+
 
 *Scott Sheppard, KJ4ZZB — Version 1.0 — November 2026*
 
