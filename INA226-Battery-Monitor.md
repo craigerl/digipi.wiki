@@ -222,7 +222,8 @@ For several Pis, add one `Host` block for each, with a different name and IP add
 
 ## Step 2 — Power wiring
 
-![INA226 power wiring](images/ina226-power-wiring.png)
+<img width="1360" height="1200" alt="ina226-power-wiring" src="https://github.com/user-attachments/assets/c4f79644-5dc0-425b-9ccb-005f7f5e2971" />
+
 
 | INA226 terminal | Connects to |
 |---|---|
@@ -243,7 +244,8 @@ The INA226 module used in this guide is the *INA226 Voltage Current Monitor 0–
 
 The INA226 goes on a second, software I2C bus (**bus 3**) on **pins 17, 16, 18 and 20**. This leaves the Pi's standard I2C pins (3 and 5) and header pins 1–9 free for an optional **real-time clock (RTC) module**, which plugs onto those pins. Use this wiring whether or not you fit an RTC. Installing the RTC will be covered in a future wiki article.
 
-![INA226 to Raspberry Pi header](images/ina226-pi-header.png)
+<img width="1360" height="1000" alt="ina226-pi-header" src="https://github.com/user-attachments/assets/54cc9ea7-fa24-4097-b8ea-960a9d6c10d6" />
+
 
 | INA226 pin | Pi pin | Function |
 |---|---|---|
