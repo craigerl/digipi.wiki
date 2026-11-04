@@ -221,7 +221,7 @@ For several Pis, add one `Host` block for each, with a different name and IP add
 
 ## Step 2 — Power wiring
 
-![INA226 power wiring](images/ina226-power-wiring.png)
+ina226-power-wiring.png
 
 | INA226 terminal | Connects to |
 |---|---|
