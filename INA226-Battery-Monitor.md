@@ -241,7 +241,7 @@ All negatives (battery, charger, loads, buck converter and the Pi's ground) tie 
 
 The INA226 module used in this guide is the *INA226 Voltage Current Monitor 0–36V 20A I2C Power Monitoring Sensor Module* from Amazon: <https://www.amazon.com/dp/B0DRNG1VKM>. Other INA226 boards work too, but their pin labels and header order may differ, so match the wiring by the printed labels, not by position.
 
-The INA226 goes on a second, software I2C bus (**bus 3**) on **pins 17, 16, 18 and 20**. This leaves the Pi's standard I2C pins (3 and 5) and header pins 1–9 free for an optional **real-time clock (RTC) module**, which plugs onto those pins. Use this wiring whether or not you fit an RTC. Installing the RTC will be covered in a future wiki article.
+The INA226 goes on a second, software I2C bus (**bus 3**) on **pins 17, 16, 18 and 20**. This leaves the Pi's standard I2C pins (3 and 5) and header pins 1–9 free for an optional **real-time clock (RTC) module**, which plugs onto those pins. Use this wiring whether or not you fit an RTC. * Optional: an RTC (real-time clock) module on header pins 1–9, so the Pi keeps the correct time if GPS is lost. The wiring in this guide leaves those pins free for it. See [Adding a Real-Time Clock (RTC) to a Raspberry Pi](https://github.com/craigerl/digipi/wiki/RTC-%28Real-Time-Clock%29-for-Raspberry-Pi-%28except-Pi5%29).
 
 <img width="680" height="500" alt="ina226-pi-header" src="https://github.com/user-attachments/assets/d9862abf-1bac-4c05-9806-9f206272aa76" />
 
