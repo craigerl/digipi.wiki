@@ -368,6 +368,8 @@ https://github.com/sonoaltercocker/Scott-weewx-aprs/blob/master/Aug%205%20Markdo
 
 * [INA226 Battery Monitor](https://github.com/craigerl/digipi/wiki/INA226-Battery-Monitor) – monitor battery voltage, current and charge level, with automatic safe shutdown and optional APRS telemetry. Scripts: https://github.com/sonoaltercocker/Scott-weewx-aprs/tree/main/ina226
 
+* [Automatic GPS position updates](https://github.com/craigerl/digipi/wiki/Adjusting-GPS-after-initialization): updates DigiPi's and WeeWX's position from a GPS at every boot, for stations that move. Scott Sheppard, KJ4ZZB
+
 # Contributing
 
 
