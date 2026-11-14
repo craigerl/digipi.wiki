@@ -481,6 +481,25 @@ systemctl is-active battery          # should say: active
 | Latest reading | `cat /dev/shm/battery_now.json` |
 | Restart after editing settings | `sudo systemctl restart battery` |
 | Stop and disable | `sudo systemctl disable --now battery` |
+| Whole power system check | `battery-check.py` (next section) |
+
+---
+
+## Check the whole power system
+
+`battery-check.py` checks everything in one command: the battery monitor is running, the Pi's 5 V supply has had no undervoltage, and the last 24 hours of `battery_log.csv` (lowest voltage, amp-hours in and out, gaps). Run it on a new station after 24 hours on its own power, and after any change to the power system. The station build (`station-build.sh` 2.2 and later) installs it; on other systems:
+
+```bash
+sudo wget -O /usr/local/bin/battery-check.py https://raw.githubusercontent.com/sonoaltercocker/Scott-weewx-aprs/main/ina226/battery-check.py
+sudo chmod 755 /usr/local/bin/battery-check.py
+```
+
+```bash
+battery-check.py              # last 24 hours
+battery-check.py --hours 6    # a shorter period
+```
+
+Every check should read `PASS`. See [Power System Check](Power-System-Check) for how to read the results.
 
 ---
 
@@ -563,3 +582,16 @@ Run it as the **pi** user, not with `sudo`. Direwolf must be running (KISS port 
 | Pi shuts down soon after boot | Wrong saved state (for example after a wiring fault). Stop the service, set `battery_state.json` by hand, start it again |
 | Telemetry always `T#000` | `RemoveIPC=no` not set (Optional section, step 3) |
 | Telemetry `RF: failed` | Direwolf not running |
+
+
+
+
+
+
+
+
+
+
+
+
+
