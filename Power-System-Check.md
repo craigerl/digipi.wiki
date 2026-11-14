@@ -1,5 +1,3 @@
-# DigiPi Power System Check — INA226 Battery Monitor
-
 Nov 14, 2026 · Scott Sheppard with help from Claude.ai 
 
 ## Purpose and what you need
