@@ -1,5 +1,5 @@
 
-*Scott Sheppard, KJ4ZZB — Version 1.0 — November 2026*
+*Scott Sheppard, KJ4ZZB — Version 1.1 — November 2026*
 
 This guide adds battery monitoring to a Raspberry Pi 3B+ that runs from a 12 V LiFePO4 battery. When you are done, the Pi will:
 
@@ -20,7 +20,7 @@ It works on any Raspberry Pi OS install, including DigiPi. Notes specific to Dig
 | INA226 voltage/current module, 0–36 V, 20 A | Must have the **R002** (0.002 Ω) shunt resistor. See Step 1. |
 | 12 V LiFePO4 battery | Any size; you enter the capacity in the software |
 | Inline fuse or DC breaker | Sized to the battery's BMS limit (for example 10 A for a 10 A BMS) |
-| 12 V → 5 V buck converter, 3 A | Powers the Pi from the battery |
+| 12 V → 5 V buck converter, 5 A | Powers the Pi from the battery. Set it to 5.1–5.2 V; a 3 A converter can brown out the Pi under load |
 | 4 female-to-female jumper wires | For the INA226 → Pi I2C connection |
 | Hook-up wire, 16 AWG | For the battery and load wiring |
 | Crimp ferrules or ring terminals | Strongly recommended for screw terminals (see the rules) |
@@ -582,16 +582,4 @@ Run it as the **pi** user, not with `sudo`. Direwolf must be running (KISS port 
 | Pi shuts down soon after boot | Wrong saved state (for example after a wiring fault). Stop the service, set `battery_state.json` by hand, start it again |
 | Telemetry always `T#000` | `RemoveIPC=no` not set (Optional section, step 3) |
 | Telemetry `RF: failed` | Direwolf not running |
-
-
-
-
-
-
-
-
-
-
-
-
 
