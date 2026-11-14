@@ -370,6 +370,8 @@ https://github.com/sonoaltercocker/Scott-weewx-aprs/blob/master/Aug%205%20Markdo
 
 * [Automatic GPS position updates](https://github.com/craigerl/digipi/wiki/Adjusting-GPS-after-initialization): updates DigiPi's and WeeWX's position from a GPS at every boot, for stations that move. Scott Sheppard, KJ4ZZB
 
+* [Power System Check](https://github.com/craigerl/digipi/wiki/Power-System-Check): one-command check that a battery or solar station's power system is working, for new deployments and after any power change. Scott Sheppard, KJ4ZZB
+
 # Contributing
 
 
