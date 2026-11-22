@@ -1,5 +1,7 @@
 
-*Scott Sheppard, KJ4ZZB — Version 1.1 — November 2026*
+
+
+*Scott Sheppard, KJ4ZZB — Version 1.2 — November 2026*
 
 This guide adds battery monitoring to a Raspberry Pi 3B+ that runs from a 12 V LiFePO4 battery. When you are done, the Pi will:
 
@@ -25,7 +27,7 @@ It works on any Raspberry Pi OS install, including DigiPi. Notes specific to Dig
 | Hook-up wire, 16 AWG | For the battery and load wiring |
 | Crimp ferrules or ring terminals | Strongly recommended for screw terminals (see the rules) |
 
-**Software:** `battery_monitor.py` (version 1.6 or later) and, optionally, `aprs-send-telemetry.py` (version 1.3 or later). Both are in the [ina226 folder](https://github.com/sonoaltercocker/Scott-weewx-aprs/tree/main/ina226) of the Scott-weewx-aprs repository on GitHub.
+**Software:** `battery_monitor.py` (version 1.9 or later) and, optionally, `aprs-send-telemetry.py` (version 1.3 or later). Both are in the [ina226 folder](https://github.com/sonoaltercocker/Scott-weewx-aprs/tree/main/ina226) of the Scott-weewx-aprs repository on GitHub.
 
 ---
 
@@ -338,7 +340,7 @@ On the Pi:
 
 ```bash
 chmod +x /home/pi/battery_monitor.py
-grep "^VERSION" /home/pi/battery_monitor.py      # VERSION = "1.6" or later
+grep "^VERSION" /home/pi/battery_monitor.py      # VERSION = "1.9" or later
 ```
 
 Open the file and check the settings near the top:
@@ -353,7 +355,8 @@ nano /home/pi/battery_monitor.py
 | `R_SHUNT` | `0.002` | your shunt isn't R002 |
 | `CAPACITY_AH` | `10.0` | your battery isn't 10 Ah |
 | `FULL_V` | `14.0` | your charger holds less than 14 V when full (for example `13.55` for a 13.6 V charger) |
-| `SHUTDOWN_SOC` / `SHUTDOWN_V` | `5.0` / `12.0` | you want a different safe-shutdown point |
+| `FULL_TAIL_A` | `0.5` | your charger stops while still putting in more than 0.5 A (for example `1.5` for a charger that stops near 1.4 A) |
+| `SHUTDOWN_V` | `12.0` | you want a different safe-shutdown voltage |
 | `INVERT` | `False` | charging shows as negative amps (set `True`) |
 | `CURRENT_OFFSET` | `0.0` | the amps aren't zero with nothing connected (see Step 6) |
 
@@ -367,8 +370,10 @@ cd /home/pi
 ```
 
 ```
-Battery monitor v1.6  (INA226 0x40 on I2C bus 3)
+Battery monitor v1.9  (INA226 0x40 on I2C bus 3)
+State: /home/pi/battery_state.json   Log: /home/pi/battery_log.csv
 No saved state - estimating 54% from 13.17 V (accurate only if battery has been resting)
+Startup check: 13.17 V is in the flat zone - keeping saved 54%
 16:02:39   13.17 V   -0.401 A    -5.28 W  SoC  54.0%  ( 5.40 Ah)  ~ 13.5 h left
 ```
 
@@ -383,6 +388,8 @@ Press **Ctrl-C** to stop. Then check:
 ```bash
 echo '{"ah_remaining": 10.0}' > /home/pi/battery_state.json
 ```
+
+If the program's first line says `State: /data/battery/battery_state.json` (a station build with a `/data` partition), use that path instead.
 
 **Note:** this example assumes a **10 Ah** battery. For a different battery, replace `10.0` with your battery's capacity in amp-hours, the same value you set for `CAPACITY_AH` in Step 5. For example, use `16.0` for a 16 Ah battery or `20.0` for a 20 Ah battery.
 
@@ -450,9 +457,13 @@ systemctl is-active battery          # should say: active
 
 **State of charge by counting amp-hours.** LiFePO4 voltage stays almost flat from about 20% to 90% charge, so voltage alone can't tell 30% from 80%. The program adds up every amp-hour in and out, and saves the total to `battery_state.json` once a minute so a reboot doesn't lose it.
 
-**Automatic resync to 100%.** When the voltage is at or above `FULL_V` and the charge current has tapered below 0.5 A for 2 minutes, the battery is full, and the count is reset to 100%.
+**Automatic resync to 100%.** When the voltage is at or above `FULL_V` and the charge current has tapered below `FULL_TAIL_A` (0.5 A by default) for 2 minutes, the battery is full, and the count is reset to 100%.
 
-**Safe shutdown.** If the battery is discharging and falls to 5% or 12.0 V for a full minute, the program saves its state and shuts the Pi down cleanly, before the battery's BMS cuts the power. Short dips while a radio transmits are ignored. The shutdown uses `sudo`, which works without a password for the `pi` user on Raspberry Pi OS and DigiPi.
+**The count only runs while the Pi is on.** Charge that goes in while the Pi is shut down (for example from solar after a low-battery shutdown) isn't counted, so the saved SoC can be far too low when the Pi starts again.
+
+**Startup check.** When the program starts, it compares the saved charge with the battery voltage and corrects it only where the voltage gives a clear answer. At 13.30 V or above the battery is clearly high, so a saved SoC far too low is raised. At 13.05 V or below it is clearly low, so a saved SoC far too high is lowered. In between, in LiFePO4's flat zone, the saved charge is kept. The check is skipped while more than 1 A is flowing (heavy charging or a radio transmit).
+
+**Safe shutdown.** If the battery is discharging and stays at or below 12.0 V (`SHUTDOWN_V`) for a full minute, the program saves its state and shuts the Pi down cleanly, before the battery's BMS cuts the power. Short dips while a radio transmits are ignored. The shutdown goes by **voltage only**: SoC is an estimate and can be wrong, while 12.0 V under load really does mean a LiFePO4 battery is nearly empty. The shutdown uses `sudo`, which works without a password for the `pi` user on Raspberry Pi OS and DigiPi.
 
 **Wiring-fault protection.** A reading below 9 V is treated as a wiring problem, not a flat battery, so a loose sense wire can't trigger a shutdown.
 
@@ -466,8 +477,8 @@ systemctl is-active battery          # should say: active
 |---|---|
 | `/home/pi/battery_monitor.py` | The program (the Python script itself) |
 | `/etc/systemd/system/battery.service` | The service that starts the program at every boot. Its name is **`battery`**, so the commands below use `systemctl ... battery` |
-| `/home/pi/battery_state.json` | Saved charge level (amp-hours remaining) |
-| `/home/pi/battery_log.csv` | One reading per minute: time, volts, amps, watts, SoC, Ah |
+| `/home/pi/battery_state.json` | Saved charge level (amp-hours remaining). Kept in `/data/battery/` instead when that folder exists |
+| `/home/pi/battery_log.csv` | One reading per minute: time, volts, amps, watts, SoC, Ah. Also in `/data/battery/` when that folder exists |
 | `/dev/shm/battery_now.json` | Latest reading, updated every 2 seconds |
 | `/tmp/battery_*` | **DigiPi:** fallback copies when the home folder is read-only (cleared at reboot) |
 
@@ -579,7 +590,10 @@ Run it as the **pi** user, not with `sudo`. Direwolf must be running (KISS port 
 | Amps stay negative while charging | Charger is on the battery side of the shunt; move it to the +12 V bus |
 | Charging shows negative, loads positive | Set `INVERT = True` |
 | Never reaches 100% | Charger stops below `FULL_V`; lower it to just under your charger's voltage |
-| Pi shuts down soon after boot | Wrong saved state (for example after a wiring fault). Stop the service, set `battery_state.json` by hand, start it again |
+| Pi shuts down a few minutes after boot, battery full | Version 1.7 or earlier: the shutdown also went by SoC, and the saved SoC was stuck near 0% (charge put in while the Pi was off isn't counted). Update to 1.9 or later (Step 5), which shuts down by voltage only |
+| Pi shuts down soon after boot, battery voltage normal (1.9 or later) | Check the wiring: a loose V+ or V− sense wire can read a low voltage. Then check `sudo journalctl -u battery -n 40` for the readings before `LOW BATTERY` |
+| SoC far too low or too high after the Pi was off | The count only runs while the Pi is on. Let it reach full charge to resync, or stop the service, set `battery_state.json` by hand and start it again |
 | Telemetry always `T#000` | `RemoveIPC=no` not set (Optional section, step 3) |
 | Telemetry `RF: failed` | Direwolf not running |
+
 
