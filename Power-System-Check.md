@@ -113,7 +113,7 @@ A healthy station shows four things: charging when the sun or charger is on, a s
 
 **Battery health.** Two checks, a few times a year:
 
-- **Capacity test.** Charge fully, disconnect the charger and solar, and let the station run until the monitor shuts the Pi down (5% or 12.0 V). After powering back up, run `battery-check.py --hours N`, where N covers the whole run. `out` is close to the real capacity. Near the rated 10 Ah is healthy; under about 8 Ah means the battery is aging.
+- **Capacity test.** Charge fully, disconnect the charger and solar, and let the station run until the monitor shuts the Pi down (12.0 V for 1 minute). After powering back up, run `battery-check.py --hours N`, where N covers the whole run. `out` is close to the real capacity. Near the rated 10 Ah is healthy; under about 8 Ah means the battery is aging.
 - **Voltage sag.** Compare the voltage during a transmit spike with the voltage just before it, and divide the drop by the extra current. Example: a drop of 0.19 V for 1.5 A extra is about 0.12 Ω, wiring included. Track this number over time; a rising value points to an aging battery or a loose or corroded connection.
 
 ## Example results
