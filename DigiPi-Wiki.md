@@ -60,6 +60,42 @@ Large Display: {checked}
 Radio Interface: DigiRig Mobile
 ```
 
+## Troubleshooting the hotspot
+If you cannot connect to the hotspot, the WiFi country setting may be wrong.
+
+Try these steps:
+You need to access the Raspberry Pi command line. Plug a keyboard into the Pi so you can type commands.
+You need to login to the Pi so you can type commands. Password is raspberry
+
+1. Make the SDcard writable
+
+`sudo remount`
+
+2. Check the current setting
+
+`iw reg get | head -3`
+
+  country 00 means the "world" default. This is the setting that causes trouble.
+  country US: DFS-FCC means it's already set correctly, and you can stop here.
+
+3. Set the country to US
+
+`sudo raspi-config nonint do_wifi_country US`
+`sudo iw reg set US`
+
+  The raspi-config line saves the setting so it survives a reboot.
+  The iw reg set line applies it right away, without a reboot.
+
+4. Confirm it took
+
+`iw reg get | head -3`
+
+You should see country US: DFS-FCC.
+
+5. Restart the hotspot so it picks up the new setting (or just reboot):
+
+`sudo nmcli connection down hotspot && sudo nmcli connection up hotspot`
+
 # Usage
 
 Use your browser to do everything on the DigiPi. You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open. See [this page](https://github.com/craigerl/digipi/wiki/DigiPi-Apps) for details on the apps.
