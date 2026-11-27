@@ -96,6 +96,8 @@ You should see country US: DFS-FCC.
 
 `sudo nmcli connection down hotspot && sudo nmcli connection up hotspot`
 
+Here is more details on the  [hotspot](Note--about-Global-vs-US-Wi-Fi-configuration)
+
 # Usage
 
 Use your browser to do everything on the DigiPi. You enable and disable subsystems on the DigiPi menu by setting on/off sliders. Click on the Blue items to access the feature - a window will open. See [this page](https://github.com/craigerl/digipi/wiki/DigiPi-Apps) for details on the apps.
