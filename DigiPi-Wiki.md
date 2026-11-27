@@ -126,40 +126,7 @@ Very detailed info: [Setting Your TNC's Audio Drive Level](https://www.febo.com/
 * Adjust Audio levels for your Radio and Interface. See the DigiPi Audio menu item.
 * If you run more than one DigiPi at the same time, you may wish to rename one or both after they're initialized.  Go to the Console, then issue `sudo remount`, edit `/etc/hostname` and `/etc/hosts` and run any of the GUI apps like WSJT-X once.  This will fix the `.Xauthority` hash.  Finally reboot and test the changes.
 
-### WSJT-X
-WSJT-X adi logs are now available for download at http://digipi/logs/
 
-You can also copy them over using scp/sftp, Filezilla, for example,
-
- `scp pi@10.XX.XX.XX:~/.local/share/WSJT-X/wsjtx_log.adi “C:\Users\NAME\Desktop`
-
-### Direwolf
-
-Direwolf is a software modem/TNC. 
-
-The main user doc for Direwolf (software modem/TNC) is at -> [[text](https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf)](https://github.com/wb2osz/direwolf/blob/master/doc/User-Guide.pdf) 
-
-You need to look at the running Direwolf config file to see what kinds of beacons are configured and look at the direwolf startup screen to see what it says it's using, etc.
-
-It's an unmolested position beacon just as Craig included in the distro. No changes other than changing path to RF as Craig included in the comment
-`#put us on aprs.fi map via internet
-#change sendto=IG to sendto=RF to send beacons over RF
-PBEACON sendto=RF compress=1 delay=00:15 every=30:00 symbol="igate" overlay=R lat=42.8226 long=-71.6278 comment=" DigiPi http://digipi.org/"`
-
-To see what Direwolf is doing, go to the main DigiPi web interface and click on the "Shell" option.  A new browser window will open and give the password for the "pi" account (raspberry).  Once there, run the command: `tail -f /run/direwolf.log`   Now, back to the main Digipi UI interface, and start your desired APRS service by clicking on it and see the slider turn green. ack in the Shell window, youll see what's happening with Direwolf.
-
-* Go into Shell, you can manually stop direwolf and restart it in calibrate mode.  
-`sudo killall direwolf`  
-
-To start Direwolf in calibrate mode, add the -c flag to your usual startup command.  
-`direwolf -c`  
-
-* What is Calibrate Mode?
-  * Audio Check: It plays a continuous tone or toggles tones.
-  * Level Setting: It helps you adjust your radio's volume and input levels.
-  * No Decoding: Direwolf will not decode normal packets while this mode is active.
-
-***
 
 ### Read-only Filesystem 
 
