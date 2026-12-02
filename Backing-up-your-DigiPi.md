@@ -1,16 +1,19 @@
-Go into shell:
+### Go into shell:
 
 login
 
-Run these commands:
+### Run these commands:
 
 `sudo remount`
+
 `mkdir -p "$HOME/digipi-backups"`
+
 `nano ~/backup-digipi.sh`
 
-Copy the following and paste it into nano:
+### Copy the following and paste it into nano:
 
 `#!/bin/bash`
+
 `set -euo pipefail`
 
 `BACKUP="$HOME/digipi-backups/digipi-backup-$(date +%Y%m%d-%H%M%S).tar.gz"`
@@ -63,11 +66,12 @@ Copy the following and paste it into nano:
 `echo "Backup complete: $BACKUP"`
 `ls -lh "$BACKUP"`
 
-Save and close the file.
+**Save and close the file.**
 
-Then run:
+### Then run:
 
 `chmod +x ~/backup-digipi.sh`
+
 `~/backup-digipi.sh`
 
 Your backup will be stored in /home/pi/digipi-backups/.  You can then shutdown the DigiPi, put the sd card into your computer, and save them to another computer.
